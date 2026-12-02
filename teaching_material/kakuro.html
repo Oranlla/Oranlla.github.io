@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>奕咖數和</title>
+  <title>奕數咖和</title>
   <style>
     html, body {
       margin: 0;
@@ -11,6 +11,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: #1e293b;
+    }
+
+    #pdfContainer {
+      position: relative;
+      width: 100%;
+      height: 100%;
     }
 
     iframe {
@@ -19,12 +26,74 @@
       border: none;
       display: block;
     }
+
+    /* 右下角懸浮全螢幕按鈕 */
+    #fsBtn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9999;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    #fsBtn:hover {
+      background: rgba(37, 99, 235, 0.95);
+    }
+
+    #fsBtn:active {
+      transform: scale(0.96);
+    }
   </style>
 </head>
 <body>
 
-  <!-- 請將下方的 document.pdf 改成你的實際 PDF 檔名 -->
-  <iframe src="kakuro_pdf.pdf" title="奕咖數和"></iframe>
+  <div id="pdfContainer">
+    <iframe src="kakuro_pdf.pdf" allowfullscreen title="奕數咖和"></iframe>
+    <button id="fsBtn" onclick="toggleFullScreen()">⛶ 全螢幕</button>
+  </div>
+
+  <script>
+    function toggleFullScreen() {
+      const elem = document.getElementById('pdfContainer');
+      const btn = document.getElementById('fsBtn');
+
+      if (!document.fullscreenElement) {
+        // 進入全螢幕（相容 Safari 的 webkitRequestFullscreen）
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      } else {
+        // 退出全螢幕
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    // 監聽全螢幕狀態變化（包含按 ESC 退出時），自動切換按鈕文字
+    document.addEventListener('fullscreenchange', updateBtnText);
+    document.addEventListener('webkitfullscreenchange', updateBtnText);
+
+    function updateBtnText() {
+      const btn = document.getElementById('fsBtn');
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      btn.textContent = isFull ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+    }
+  </script>
 
 </body>
 </html>
