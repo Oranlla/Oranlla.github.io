@@ -172,7 +172,28 @@
     .credit a:hover {
       color: #ffffff;
     }
+    
+    /* 出典正下方的播放音樂引導提示（預留固定高度避免淡出時版面跳動） */
+    .music-hint {
+      margin-top: 8px;
+      min-height: 1.4em;
+      font-size: 12px;
+      color: rgba(255, 248, 220, 0.72);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
 
+    .music-hint.show {
+      opacity: 1;
+    }
+    
     /* 全螢幕飄雪容器（pointer-events: none 確保不影響點擊） */
     .snow-container {
       position: fixed;
@@ -228,7 +249,9 @@
   <div class="credit">
     音楽：bgm-000595、出典：<a href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
   </div>
-
+  <!-- 點擊任意處播放音樂提示（位於出典正下方） -->
+  <div id="musicHint" class="music-hint">♪ Click anywhere to play music</div>
+  
   <script>
     // 1. 建立 11 層聖誕樹（每層圓點數為 1 到 11 的連續整數，共 66 顆）
     const tree = document.getElementById('tree');
@@ -314,7 +337,7 @@
     // 不固定毫秒（200ms ~ 1000ms）遞迴閃爍
     function loopBlink() {
       blink();
-      const randomMs = Math.floor(Math.random() * 800) + 600;
+      const randomMs = Math.floor(Math.random() * 800) + 500;
       timer = setTimeout(loopBlink, randomMs);
     }
 
