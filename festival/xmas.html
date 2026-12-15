@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>簡易聖誕樹</title>
+  <title>Merry Xmas</title>
   <style>
-    /* 整體版面：深藍夜空背景與置中排列 */
+    /* 響應式比例變數：依據螢幕寬度(vw)與高度(vh)自動縮放整棵聖誕樹 */
+    :root {
+      --dot-size: clamp(10px, min(5.4vw, 3.9vh), 34px);
+      --gap: calc(var(--dot-size) * 0.35);
+      --row-margin: calc(var(--dot-size) * 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       background: #0f172a;
       display: flex;
@@ -13,111 +23,136 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      height: 100vh;
       margin: 0;
-      padding: 20px;
-      box-sizing: border-box;
+      padding: 12px;
+      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
     }
 
-    /* 頂部星星 */
-    .star {
-      font-size: 36px;
-      margin-bottom: 4px;
-      user-select: none;
+    /* 右上角無框極簡喇叭圖示按鈕 */
+    .music-icon-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+      background: transparent;
+      border: none;
+      padding: 8px;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    /* 每一層樹葉的橫排容器 */
+    .music-icon-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .music-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 外部 SVG 圖檔樣式（自動將深色線條反白以配合夜空背景） */
+    .music-icon-btn img {
+      width: 28px;
+      height: 28px;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    /* 頂部星星隨比例縮放 */
+    .star {
+      font-size: calc(var(--dot-size) * 1.65);
+      line-height: 1;
+      margin-bottom: calc(var(--dot-size) * 0.2);
+      user-select: none;
+      z-index: 2;
+    }
+
+    /* 聖誕樹樹葉區 */
+    #tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
     .row {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin: 6px 0;
+      gap: var(--gap);
+      margin: var(--row-margin) 0;
     }
 
-    /* 樹葉／燈泡圓點 */
     .dot {
-      width: 20px;
-      height: 20px;
+      width: var(--dot-size);
+      height: var(--dot-size);
       border-radius: 50%;
       background: #15803d; /* 樹葉預設綠色 */
       transition: background 0.3s, box-shadow 0.3s;
     }
 
-    /* 樹幹 */
+    /* 樹幹隨比例縮放 */
     .trunk {
-      width: 34px;
-      height: 44px;
+      width: calc(var(--dot-size) * 1.5);
+      height: calc(var(--dot-size) * 1.9);
       background: #78350f;
-      border-radius: 4px;
-      margin-top: 6px;
+      border-radius: calc(var(--dot-size) * 0.2);
+      margin-top: calc(var(--dot-size) * 0.25);
+      z-index: 2;
     }
 
-    /* 底部水平按鈕群組 */
+    /* 燈光控制按鈕 */
     .controls {
-      margin-top: 24px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+      margin-top: clamp(12px, 2.5vh, 22px);
+      z-index: 2;
     }
 
-    /* 簡潔深石板色控制按鈕 */
-    button {
+    .ctrl-btn {
       padding: 8px 18px;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #334155;
-      color: #ffffff;
+      color: #f8fafc;
       font-size: 14px;
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    button:hover {
+    .ctrl-btn:hover {
       background: #475569;
     }
 
-    /* 當找不到 bgm-000595.mp3 時顯示的本機音檔選取提示 */
-    .audio-helper {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #cbd5e1;
-      text-align: center;
-      display: none;
-    }
-
-    .audio-helper span {
-      color: #38bdf8;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* 頁面底部音樂與出典標示 */
+    /* 音樂出典標示 */
     .credit {
-      margin-top: 22px;
+      margin-top: clamp(10px, 2vh, 18px);
+      font-size: 12px;
       color: #94a3b8;
-      font-size: 13px;
       text-align: center;
+      z-index: 2;
     }
 
     .credit a {
-      color: #94a3b8;
+      color: #cbd5e1;
       text-decoration: underline;
     }
 
     .credit a:hover {
-      color: #cbd5e1;
+      color: #ffffff;
     }
-    /* ================= [新增位置 1：CSS 飄雪樣式] ================= */
+
+    /* 全螢幕飄雪容器（pointer-events: none 確保不影響點擊） */
     .snow-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none; /* 關鍵設定：讓雪花圖層可穿透點擊，不會擋住按鈕 */
+      inset: 0;
+      pointer-events: none;
       overflow: hidden;
-      z-index: 10;
+      z-index: 1;
     }
 
     .snowflake {
@@ -136,38 +171,38 @@
         transform: translateY(105vh);
       }
     }
-    /* ================= [新增位置 1 結束] ================= */
   </style>
 </head>
 <body>
 
-  <!-- ================= [新增位置 2：HTML 飄雪容器] ================= -->
-  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
-  <!-- ================= [新增位置 2 結束] ================= -->
+  <!-- 飄雪特效層 -->
+  <div id="snowContainer" class="snow-container"></div>
 
-  <!-- 聖誕樹主體結構 -->
+  <!-- 右上角無框極簡喇叭／靜音切換圖示（載入外部 SVG 圖檔） -->
+  <button id="musicBtn" class="music-icon-btn" type="button" aria-label="切換背景音樂">
+    <img id="musicIcon" src="volume_on.svg" alt="切換背景音樂">
+  </button>
+
+  <!-- 聖誕樹主體 -->
   <div class="star">⭐</div>
   <div id="tree"></div>
   <div class="trunk"></div>
 
-  <!-- 燈光與背景音樂控制按鈕 -->
+  <!-- 燈光閃爍控制 -->
   <div class="controls">
-    <button id="lightBtn">暫停燈光</button>
-    <button id="musicBtn">🎵 播放音樂</button>
+    <button id="lightBtn" class="ctrl-btn" type="button">暫停燈光</button>
   </div>
 
-  <!-- 背景音樂播放器（請將下載的 bgm-000595.mp3 放在與此 HTML 相同的資料夾內） -->
+  <!-- 背景音樂與出典標示 -->
   <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
-
-  <!-- 音樂與出典標示 -->
-  <footer class="credit">
+  <div class="credit">
     音楽：bgm-000595、出典：<a href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
-  </footer>
+  </div>
 
   <script>
-    // ================= 1. 建立 11 層聖誕樹（每層圓點數為 1～11 連續整數） =================
+    // 1. 建立 11 層聖誕樹（每層圓點數為 1 到 11 的連續整數，共 66 顆）
     const tree = document.getElementById('tree');
-    const colors = ['#ef4444', '#facc15', '#38bdf8', '#f472b6', '#fb923c']; // 燈泡顏色
+    const colors = ['#ef4444', '#facc15', '#38bdf8', '#f472b6', '#fb923c'];
     const dots = [];
 
     for (let i = 1; i <= 11; i++) {
@@ -182,13 +217,13 @@
       tree.appendChild(row);
     }
 
-    // ================= 2. 燈泡隨機閃爍邏輯 =================
+    // 2. 隨機亮燈閃爍邏輯（每 600ms 更新一次）
     function blink() {
       dots.forEach(dot => {
-        if (Math.random() < 0.35) { // 35% 機率亮燈
+        if (Math.random() < 0.35) {
           const color = colors[Math.floor(Math.random() * colors.length)];
           dot.style.background = color;
-          dot.style.boxShadow = `0 0 12px ${color}`;
+          dot.style.boxShadow = `0 0 calc(var(--dot-size) * 0.55) ${color}`;
         } else {
           dot.style.background = '#15803d';
           dot.style.boxShadow = 'none';
@@ -196,7 +231,6 @@
       });
     }
 
-    // 啟動每 600ms 閃爍一次
     blink();
     let timer = setInterval(blink, 600);
     const lightBtn = document.getElementById('lightBtn');
@@ -205,138 +239,70 @@
       if (timer) {
         clearInterval(timer);
         timer = null;
-        lightBtn.textContent = '繼續燈光';
+        lightBtn.textContent = 'Resume';
       } else {
-        blink();
         timer = setInterval(blink, 600);
-        lightBtn.textContent = '暫停燈光';
+        lightBtn.textContent = 'Pause';
       }
     });
 
-    // ================= 3. 背景音樂播放與容錯控制 =================
+    // 3. 背景音樂自動播放、首次點擊解鎖與外部 SVG 圖檔狀態同步
     const bgm = document.getElementById('bgm');
     const musicBtn = document.getElementById('musicBtn');
-    const audioHelper = document.getElementById('audioHelper');
-    const pickFileText = document.getElementById('pickFileText');
-    const audioFileInput = document.getElementById('audioFileInput');
+    const musicIcon = document.getElementById('musicIcon');
 
-    // 點擊播放／暫停音樂按鈕
-    musicBtn.addEventListener('click', async () => {
+    // 根據播放狀態切換 volume_on.svg 與 volume_off.svg
+    function updateMusicIcon(isPlaying) {
+      musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
+    }
+
+    function tryAutoPlay() {
+      bgm.play().then(() => {
+        updateMusicIcon(true);
+      }).catch(() => {
+        updateMusicIcon(false);
+        // 若瀏覽器阻擋自動播放，等待使用者第一次點擊或觸控畫面時自動啟動
+        const unlockAudio = () => {
+          bgm.play().then(() => {
+            updateMusicIcon(true);
+          }).catch(() => {});
+        };
+        document.addEventListener('click', unlockAudio, { once: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', tryAutoPlay);
+    bgm.addEventListener('play', () => updateMusicIcon(!bgm.muted));
+    bgm.addEventListener('pause', () => updateMusicIcon(false));
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (bgm.paused) {
-        try {
-          await bgm.play();
-          musicBtn.textContent = '⏸ 暫停音樂';
-          audioHelper.style.display = 'none';
-        } catch (err) {
-          // 若同目錄找不到 bgm-000595.mp3 或無法直接播放，顯示選取本機音檔的提示
-          audioHelper.style.display = 'block';
-        }
+        bgm.play().then(() => {
+          updateMusicIcon(true);
+        }).catch(() => {});
       } else {
         bgm.pause();
-        musicBtn.textContent = '🎵 播放音樂';
+        updateMusicIcon(false);
       }
     });
 
-    // 若音訊檔載入失敗（例如線上預覽環境無實體 mp3 檔），顯示提示讓使用者可手動選檔測試
-    bgm.addEventListener('error', () => {
-      audioHelper.style.display = 'block';
-    });
-
-    // 點擊提示文字開啟本機檔案選擇器
-    pickFileText.addEventListener('click', () => {
-      audioFileInput.click();
-    });
-
-    // 載入使用者選取的本機音訊檔並立即播放
-    audioFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      bgm.src = URL.createObjectURL(file);
-      try {
-        await bgm.play();
-        musicBtn.textContent = '⏸ 暫停音樂';
-        audioHelper.style.display = 'none';
-      } catch (err) {
-        musicBtn.textContent = '🎵 播放音樂';
-      }
-    });
-
-    // ================= 3. 背景音樂播放與容錯控制 =================
-    const bgm = document.getElementById('bgm');
-    const musicBtn = document.getElementById('musicBtn');
-    const audioHelper = document.getElementById('audioHelper');
-    const pickFileText = document.getElementById('pickFileText');
-    const audioFileInput = document.getElementById('audioFileInput');
-
-    // 點擊播放／暫停音樂按鈕
-    musicBtn.addEventListener('click', async () => {
-      if (bgm.paused) {
-        try {
-          await bgm.play();
-          musicBtn.textContent = '⏸ 暫停音樂';
-          audioHelper.style.display = 'none';
-        } catch (err) {
-          // 若同目錄找不到 bgm-000595.mp3 或無法直接播放，顯示選取本機音檔的提示
-          audioHelper.style.display = 'block';
-        }
-      } else {
-        bgm.pause();
-        musicBtn.textContent = '🎵 播放音樂';
-      }
-    });
-
-    // 若音訊檔載入失敗（例如線上預覽環境無實體 mp3 檔），顯示提示讓使用者可手動選檔測試
-    bgm.addEventListener('error', () => {
-      audioHelper.style.display = 'block';
-    });
-
-    // 點擊提示文字開啟本機檔案選擇器
-    pickFileText.addEventListener('click', () => {
-      audioFileInput.click();
-    });
-
-    // 載入使用者選取的本機音訊檔並立即播放
-    audioFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      bgm.src = URL.createObjectURL(file);
-      try {
-        await bgm.play();
-        musicBtn.textContent = '⏸ 暫停音樂';
-        audioHelper.style.display = 'none';
-      } catch (err) {
-        musicBtn.textContent = '🎵 播放音樂';
-      }
-    });
-
-    // ================= [新增位置 3：JavaScript 產生 40 顆隨機雪花] =================
+    // 4. 產生 40 顆全螢幕輕柔飄雪
     const snowContainer = document.getElementById('snowContainer');
-    const snowCount = 40; // 雪花總數
-
-    for (let i = 0; i < snowCount; i++) {
+    for (let i = 0; i < 40; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
-
-      // 隨機大小（2px ～ 6px）
-      const size = (Math.random() * 4 + 2).toFixed(1);
+      const size = (Math.random() * 4 + 2).toFixed(1); // 2px ~ 6px
       flake.style.width = `${size}px`;
       flake.style.height = `${size}px`;
-
-      // 隨機水平位置（0% ～ 100%）與透明度（0.35 ～ 0.9）
       flake.style.left = `${Math.random() * 100}vw`;
-      flake.style.opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
-
-      // 隨機飄落時間（5 秒 ～ 12 秒）與負數延遲（讓畫面一載入就有雪花分佈在空中）
-      const duration = (Math.random() * 7 + 5).toFixed(1);
-      const delay = -(Math.random() * duration).toFixed(1);
+      flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+      const duration = (Math.random() * 6 + 6).toFixed(1); // 6s ~ 12s
       flake.style.animationDuration = `${duration}s`;
-      flake.style.animationDelay = `${delay}s`;
-
+      flake.style.animationDelay = `-${(Math.random() * duration).toFixed(1)}s`;
       snowContainer.appendChild(flake);
     }
-    // ================= [新增位置 3 結束] =================
   </script>
 </body>
 </html>
