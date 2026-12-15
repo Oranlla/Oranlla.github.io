@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry Xmas</title>
-  <!-- 引入 Google Fonts 的 Playfair Display（含斜體 Italic 字重） -->
+  <!-- 引入 Google Font：Playfair Display（包含斜體 Italic） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <style>
-    /* 響應式比例變數：依據螢幕寬度(vw)與高度(vh)自動縮放整棵聖誕樹 */
+    /* 響應式比例變數：依據螢幕寬度(vw)與高度(vh)自動縮放，避免較矮螢幕切到樹頂星星 */
     :root {
-      --dot-size: clamp(10px, min(5.4vw, 3.9vh), 34px);
+      --dot-size: clamp(10px, min(5.2vw, 3.2vh), 30px);
       --gap: calc(var(--dot-size) * 0.35);
       --row-margin: calc(var(--dot-size) * 0.25);
     }
@@ -36,14 +36,14 @@
 
     /* 背景氛圍裝飾字樣：Merry Christmas */
     .bg-text {
-      position: fixed;                     /* 固定相對於瀏覽器視窗位置 */
-      top: 50%;                            /* 對齊視窗垂直正中央 */
-      left: 50%;                           /* 對齊視窗水平正中央 */
-      transform: translate(-50%, -50%);    /* 往回推自身寬高的 50%，實現精準置中 */
-      z-index: 0;                          /* 置於最底層，不遮擋飄雪與聖誕樹 */
-      pointer-events: none;                /* 讓滑鼠點擊與觸控穿透 */
-      user-select: none;                   /* 禁止反白選取裝飾文字 */
-      white-space: nowrap;                 /* 強制保持單行不折行 */
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-weight: 700;
@@ -61,7 +61,7 @@
       z-index: 20;
       background: transparent;
       border: none;
-      padding: 8px;
+      padding: 10px;
       margin: 0;
       cursor: pointer;
       opacity: 0.85;
@@ -80,7 +80,7 @@
       transform: scale(0.95);
     }
 
-    /* 外部 SVG 圖檔樣式（40px 並自動將深色線條反白以配合夜空背景） */
+    /* 外部 SVG 圖檔樣式（放大至 40px，並自動將深色線條反白以配合夜空背景） */
     .music-icon-btn img {
       width: 40px;
       height: 40px;
@@ -116,7 +116,7 @@
       width: var(--dot-size);
       height: var(--dot-size);
       border-radius: 50%;
-      background: #15803d; /* 樹葉預設綠色 */
+      background: #15803d;
       transition: background 0.3s, box-shadow 0.3s;
     }
 
@@ -130,9 +130,9 @@
       z-index: 2;
     }
 
-    /* 燈光控制按鈕（套用 Playfair Display Italic 英文字體） */
+    /* 燈光控制按鈕（套用 Italic Playfair Display） */
     .controls {
-      margin-top: clamp(12px, 2.5vh, 22px);
+      margin-top: clamp(10px, 2vh, 20px);
       z-index: 2;
     }
 
@@ -145,7 +145,7 @@
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.04em;
       cursor: pointer;
       transition: background 0.2s;
@@ -157,11 +157,17 @@
 
     /* 音樂出典標示 */
     .credit {
-      margin-top: clamp(10px, 2vh, 18px);
+      margin-top: clamp(8px, 1.8vh, 16px);
       font-size: 12px;
       color: #94a3b8;
       text-align: center;
       z-index: 2;
+    }
+
+    .credit .en-font {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      letter-spacing: 0.03em;
     }
 
     .credit a {
@@ -172,29 +178,24 @@
     .credit a:hover {
       color: #ffffff;
     }
-    
-    /* 出典正下方的播放音樂引導提示（預留固定高度避免淡出時版面跳動） */
+
+    /* 點擊播放提示（位於音樂出典下方，預留高度避免消失時版面跳動） */
     .music-hint {
-      margin-top: 8px;
-      min-height: 1.4em;
-      font-size: 12px;
-      color: rgba(255, 248, 220, 0.72);
+      margin-top: 6px;
       font-family: 'Playfair Display', serif;
       font-style: italic;
+      font-size: 20px;
       letter-spacing: 0.05em;
+      color: rgba(255, 248, 220, 0.75);
       text-align: center;
-      pointer-events: none;
-      user-select: none;
-      z-index: 2;
+      min-height: 1.4em;
       opacity: 0;
+      pointer-events: none;
+      z-index: 2;
       transition: opacity 0.4s ease;
     }
 
-    .music-hint.show {
-      opacity: 1;
-    }
-    
-    /* 全螢幕飄雪容器（pointer-events: none 確保不影響點擊） */
+    /* 全螢幕飄雪容器 */
     .snow-container {
       position: fixed;
       inset: 0;
@@ -223,13 +224,13 @@
 </head>
 <body>
 
-  <!-- 背景裝飾字樣 -->
+  <!-- 背景氛圍文字 -->
   <div class="bg-text" aria-hidden="true">Merry Christmas</div>
 
   <!-- 飄雪特效層 -->
   <div id="snowContainer" class="snow-container"></div>
 
-  <!-- 右上角無框極簡喇叭／靜音切換圖示（載入外部 SVG 圖檔） -->
+  <!-- 右上角無框極簡喇叭／靜音切換圖示 -->
   <button id="musicBtn" class="music-icon-btn" type="button" aria-label="切換背景音樂">
     <img id="musicIcon" src="volume_off.svg" alt="切換背景音樂">
   </button>
@@ -244,14 +245,13 @@
     <button id="lightBtn" class="ctrl-btn" type="button">Pause</button>
   </div>
 
-  <!-- 背景音樂與出典標示 -->
+  <!-- 背景音樂、出典標示與提示文字 -->
   <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
   <div class="credit">
-    音楽：bgm-000595、出典：<a href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
+    音楽：<span class="en-font">bgm-000595</span>、出典：<a class="en-font" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
   </div>
-  <!-- 點擊任意處播放音樂提示（位於出典正下方） -->
   <div id="musicHint" class="music-hint">♪ Click anywhere to play music</div>
-  
+
   <script>
     // 1. 建立 11 層聖誕樹（每層圓點數為 1 到 11 的連續整數，共 66 顆）
     const tree = document.getElementById('tree');
@@ -270,7 +270,7 @@
       tree.appendChild(row);
     }
 
-    // 2. 隨機亮燈效果
+    // 2. 隨機亮燈函式
     function blink() {
       dots.forEach(dot => {
         if (Math.random() < 0.35) {
@@ -284,44 +284,69 @@
       });
     }
 
-    // 3. 背景音樂與燈光暫停／恢復連動控制（純粹控制 <audio id="bgm">，不更動原本音量）
+    // 3. 背景音樂控制變數與 SVG 圖檔切換
     const bgm = document.getElementById('bgm');
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
-    const lightBtn = document.getElementById('lightBtn');
+    const musicHint = document.getElementById('musicHint');
+    let userMuted = false; // 記錄使用者是否手動按喇叭靜音
 
-    let timer = null;
-    let userMuted = false; // 紀錄使用者是否透過右上角喇叭手動靜音
-   
-    // 根據播放狀態切換 volume_on.svg 與 volum_off.svg
     function updateMusicIcon(isPlaying) {
       musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
     }
 
-    // 移除首次點擊解鎖監聽與提示文字
-    function cleanupUnlockListeners() {
-      hintEl.remove();
-      document.removeEventListener('click', unlockAudio);
-      document.removeEventListener('touchend', unlockAudio);
+    // 4. 不固定毫秒的隨機閃爍，並連動音樂暫停／恢復（保留原本音量）
+    let timer = null;
+    const lightBtn = document.getElementById('lightBtn');
+
+    function loopBlink() {
+      blink();
+      const randomMs = Math.floor(Math.random() * 800) + 400; // 250ms ~ 1050ms 隨機間隔
+      timer = setTimeout(loopBlink, randomMs);
     }
 
-    // 首次點擊或 iOS 觸控放開時解鎖播放音樂
+    loopBlink();
+
+    lightBtn.addEventListener('click', () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+        lightBtn.textContent = 'Resume';
+        // 暫停點燈時同步暫停音樂（不更動原本音量）
+        bgm.pause();
+        updateMusicIcon(false);
+      } else {
+        loopBlink();
+        lightBtn.textContent = 'Pause';
+        // 恢復點燈時，若使用者未手動靜音則同步恢復音樂
+        if (!userMuted) {
+          bgm.play().then(() => {
+            updateMusicIcon(true);
+            musicHint.style.opacity = '0';
+          }).catch(() => {});
+        }
+      }
+    });
+
+    // 5. 自動播放與首次點擊／觸控解鎖（相容 iOS Safari）
     const unlockAudio = () => {
-      if (!userMuted && timer !== null) {
+      if (!userMuted && timer) {
         bgm.play().then(() => {
           updateMusicIcon(true);
+          musicHint.style.opacity = '0';
         }).catch(() => {});
       }
-      cleanupUnlockListeners();
+      document.removeEventListener('click', unlockAudio);
+      document.removeEventListener('touchend', unlockAudio);
     };
 
-    // 網頁載入時自動嘗試播放音樂
     function startMusic() {
       bgm.play().then(() => {
         updateMusicIcon(true);
+        musicHint.style.opacity = '0';
       }).catch(() => {
         updateMusicIcon(false);
-        document.body.appendChild(hintEl);
+        musicHint.style.opacity = '1';
         document.addEventListener('click', unlockAudio);
         document.addEventListener('touchend', unlockAudio);
       });
@@ -329,41 +354,12 @@
 
     window.addEventListener('DOMContentLoaded', startMusic);
 
-    // 不固定毫秒（200ms ~ 1000ms）遞迴閃爍
-    function loopBlink() {
-      blink();
-      const randomMs = Math.floor(Math.random() * 800) + 500;
-      timer = setTimeout(loopBlink, randomMs);
-    }
-
-    loopBlink();
-
-    // 點擊 Pause / Resume 按鈕：同步控制點燈與背景音樂（保留原本音量設定）
-    lightBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-        lightBtn.textContent = 'Resume';
-        cleanupUnlockListeners();
-        bgm.pause();
-        updateMusicIcon(false);
-      } else {
-        loopBlink();
-        lightBtn.textContent = 'Pause';
-        if (!userMuted) {
-          bgm.play().then(() => {
-            updateMusicIcon(true);
-          }).catch(() => {});
-        }
-      }
-    });
-
-    // 點擊右上角喇叭按鈕：切換手動靜音／播放狀態
+    // 6. 右上角喇叭手動靜音／播放切換
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      cleanupUnlockListeners();
+      musicHint.style.opacity = '0';
+      document.removeEventListener('click', unlockAudio);
+      document.removeEventListener('touchend', unlockAudio);
 
       if (bgm.paused) {
         userMuted = false;
@@ -377,7 +373,7 @@
       }
     });
 
-    // 4. 產生 60 顆全螢幕斜向輕柔飄雪
+    // 7. 產生 60 顆全螢幕斜向輕柔飄雪
     const snowContainer = document.getElementById('snowContainer');
     for (let i = 0; i < 60; i++) {
       const flake = document.createElement('div');
