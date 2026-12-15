@@ -108,9 +108,42 @@
     .credit a:hover {
       color: #cbd5e1;
     }
+    /* ================= [新增位置 1：CSS 飄雪樣式] ================= */
+    .snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none; /* 關鍵設定：讓雪花圖層可穿透點擊，不會擋住按鈕 */
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(105vh);
+      }
+    }
+    /* ================= [新增位置 1 結束] ================= */
   </style>
 </head>
 <body>
+
+  <!-- ================= [新增位置 2：HTML 飄雪容器] ================= -->
+  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
+  <!-- ================= [新增位置 2 結束] ================= -->
 
   <!-- 聖誕樹主體結構 -->
   <div class="star">⭐</div>
@@ -123,14 +156,8 @@
     <button id="musicBtn">🎵 播放音樂</button>
   </div>
 
-  <!-- 若同資料夾無 bgm-000595.mp3（如線上預覽環境），提供手動選擇本機音檔測試的提示 -->
-  <div id="audioHelper" class="audio-helper">
-    未偵測到 bgm-000595.mp3，<span id="pickFileText">點此選擇本機音訊檔試聽</span>
-  </div>
-  <input type="file" id="audioFileInput" accept="audio/*" style="display: none;">
-
   <!-- 背景音樂播放器（請將下載的 bgm-000595.mp3 放在與此 HTML 相同的資料夾內） -->
-  <audio id="bgm" src="bgm-000595.mp3" loop preload="auto"></audio>
+  <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
 
   <!-- 音樂與出典標示 -->
   <footer class="credit">
@@ -234,6 +261,82 @@
         musicBtn.textContent = '🎵 播放音樂';
       }
     });
+
+    // ================= 3. 背景音樂播放與容錯控制 =================
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    const audioHelper = document.getElementById('audioHelper');
+    const pickFileText = document.getElementById('pickFileText');
+    const audioFileInput = document.getElementById('audioFileInput');
+
+    // 點擊播放／暫停音樂按鈕
+    musicBtn.addEventListener('click', async () => {
+      if (bgm.paused) {
+        try {
+          await bgm.play();
+          musicBtn.textContent = '⏸ 暫停音樂';
+          audioHelper.style.display = 'none';
+        } catch (err) {
+          // 若同目錄找不到 bgm-000595.mp3 或無法直接播放，顯示選取本機音檔的提示
+          audioHelper.style.display = 'block';
+        }
+      } else {
+        bgm.pause();
+        musicBtn.textContent = '🎵 播放音樂';
+      }
+    });
+
+    // 若音訊檔載入失敗（例如線上預覽環境無實體 mp3 檔），顯示提示讓使用者可手動選檔測試
+    bgm.addEventListener('error', () => {
+      audioHelper.style.display = 'block';
+    });
+
+    // 點擊提示文字開啟本機檔案選擇器
+    pickFileText.addEventListener('click', () => {
+      audioFileInput.click();
+    });
+
+    // 載入使用者選取的本機音訊檔並立即播放
+    audioFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      bgm.src = URL.createObjectURL(file);
+      try {
+        await bgm.play();
+        musicBtn.textContent = '⏸ 暫停音樂';
+        audioHelper.style.display = 'none';
+      } catch (err) {
+        musicBtn.textContent = '🎵 播放音樂';
+      }
+    });
+
+    // ================= [新增位置 3：JavaScript 產生 40 顆隨機雪花] =================
+    const snowContainer = document.getElementById('snowContainer');
+    const snowCount = 40; // 雪花總數
+
+    for (let i = 0; i < snowCount; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+
+      // 隨機大小（2px ～ 6px）
+      const size = (Math.random() * 4 + 2).toFixed(1);
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+
+      // 隨機水平位置（0% ～ 100%）與透明度（0.35 ～ 0.9）
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+
+      // 隨機飄落時間（5 秒 ～ 12 秒）與負數延遲（讓畫面一載入就有雪花分佈在空中）
+      const duration = (Math.random() * 7 + 5).toFixed(1);
+      const delay = -(Math.random() * duration).toFixed(1);
+      flake.style.animationDuration = `${duration}s`;
+      flake.style.animationDelay = `${delay}s`;
+
+      snowContainer.appendChild(flake);
+    }
+    // ================= [新增位置 3 結束] =================
   </script>
 </body>
 </html>
