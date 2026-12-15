@@ -314,30 +314,31 @@
 
 /* ================= 【彩蛋一 CSS】星塵雨專屬單顆流星樣式 ================= */
     /* 流星本體為細長漸層光帶，改以畫面水平中心 (left: 50%) 為基準，確保永遠精準橫跨樹頂第 2 層 */
+/* 1. 放大流星光尾（原本 width: 150px; height: 2px;） */
     .shooting-star {
       position: fixed;
       top: 0;
       left: 50%;
-      width: 150px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255, 251, 235, 0.98) 0%, rgba(253, 224, 71, 0.55) 35%, rgba(253, 224, 71, 0) 100%);
+      width: 240px;  /* ◀ 光尾拉長至 240px（想再更長可調為 280px ~ 320px） */
+      height: 3.5px; /* ◀ 光帶加粗至 3.5px（原本 2px） */
+      background: linear-gradient(90deg, rgba(255, 251, 235, 0.98) 0%, rgba(253, 224, 71, 0.65) 40%, rgba(253, 224, 71, 0) 100%);
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* 流星前端的暖白金光點頭部（原封不動保留） */
+    /* 2. 放大流星前端的暖白金光點頭部（原本 width: 5px; height: 5px;） */
     .shooting-star::before {
       content: '';
       position: absolute;
-      left: -2px;
+      left: -4px;
       top: 50%;
       transform: translateY(-50%);
-      width: 5px;
-      height: 5px;
+      width: 9px;    /* ◀ 星核直徑放大為 9px（原本 5px） */
+      height: 9px;   /* ◀ 星核直徑放大為 9px */
       border-radius: 50%;
       background: #fffbeb;
-      box-shadow: 0 0 10px #fef08a, 0 0 20px #facc15;
+      box-shadow: 0 0 14px #fef08a, 0 0 28px #facc15, 0 0 40px rgba(250, 204, 21, 0.6); /* 光暈同步放大 */
     }
 
     /* 啟動單次流星劃過動畫（保留您設定的 2s 速度） */
