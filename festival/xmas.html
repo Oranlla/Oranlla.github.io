@@ -517,6 +517,7 @@
     showTimers.push(setTimeout(() => {
       endChampagneShow(true);
     }, totalShowDuration));
+  }
 
     // 綁定樹幹的滑鼠點擊與無障礙鍵盤（Enter / 空白鍵）觸發事件
     trunkBtn.addEventListener('click', triggerChampagneShow);
@@ -608,7 +609,7 @@
     const snowContainer = document.getElementById('snowContainer');
     const starBtn = document.getElementById('starBtn');
     const stardustColors = ['#fef08a', '#fde047', '#facc15', '#fffbeb', '#fed7aa']; // 星塵暖金色系調色盤
-    const MAX_FLAKES = 140; // 最大粒子總數（對應暴風雪模式的密集雪量）
+    const MAX_FLAKES = 160; // 最大粒子總數（對應暴風雪模式的密集雪量）
     const flakes = [];
     let snowMode = 'normal'; // 目前天氣模式：'normal'（一般飄雪）| 'blizzard'（暴風雪）| 'stardust'（金色星塵）
 
