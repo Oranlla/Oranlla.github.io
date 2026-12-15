@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry Xmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     /* 響應式比例變數：依據螢幕寬度(vw)與高度(vh)自動縮放整棵聖誕樹 */
     :root {
@@ -27,38 +30,33 @@
       margin: 0;
       padding: 12px;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: 'Playfair Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", serif;
     }
 
     /* 背景氛圍裝飾字樣：Merry Christmas */
     .bg-text {
-      /* --- 1. 定位與圖層層級 --- */
-      position: fixed;                     /* 固定相對於瀏覽器視窗位置，不隨畫面捲動而移動 */
-      top: 50%;                            /* 將元素左上角對齊視窗垂直正中央（50% 處） */
-      left: 50%;                           /* 將元素左上角對齊視窗水平正中央（50% 處） */
-      transform: translate(-50%, -50%);    /* 往左、往上各自拉回自身寬高的 50%，實現精準正中央對齊 */
-      z-index: 0;                          /* 圖層順序設為最底層，確保不會遮擋前方的飄雪（z-index: 1）與聖誕樹（z-index: 2） */
-    
-      /* --- 2. 防止干擾互動與排版 --- */
-      pointer-events: none;                /* 讓滑鼠點擊與觸控「穿透」此文字，不會影響後方或重疊處的按鈕操作 */
-      user-select: none;                   /* 禁止使用者反白選取這段裝飾文字，避免誤觸時出現藍色選取框 */
-      white-space: nowrap;                 /* 強制文字保持在同一行，即使螢幕變窄也不會自動折行 */
-    
-      /* --- 3. 字體風格、響應式大小與氛圍光暈 --- */
-      font-family: 'Playfair Display', serif; /* 使用引入的 Google 襯線字體 Playfair Display */
-      font-style: italic;                  /* 設定為優雅的斜體字樣 */
-      font-weight: 700;                    /* 設定為粗體（700），讓字體輪廓在深色背景中依然清晰 */
-      font-size: clamp(2.8rem, 9.5vw, 7rem); /* 響應式字體大小：隨螢幕寬度（9.5vw）縮放，最小不低於 2.8rem、最大不超過 7rem */
-      letter-spacing: 0.04em;              /* 稍微拉開字母之間的間距（字距），提升質感與閱讀呼吸感 */
-      color: rgba(255, 248, 220, 0.11);    /* 香檳米白色（RGB: 255, 248, 220），透明度僅 11%（0.11），呈現若隱若現的水印感 */
-      text-shadow: 0 0 28px rgba(255, 248, 220, 0.14); /* 加上擴散半徑 28px、透明度 14% 的同色系外發光，營造柔和氛圍光暈 */
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 9.5vw, 7rem);
+      letter-spacing: 0.04em;
+      color: rgba(255, 248, 220, 0.11);
+      text-shadow: 0 0 28px rgba(255, 248, 220, 0.14);
     }
-    
+
     /* 右上角無框極簡喇叭圖示按鈕 */
     .music-icon-btn {
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: 18px;
+      right: 18px;
       z-index: 20;
       background: transparent;
       border: none;
@@ -81,7 +79,7 @@
       transform: scale(0.95);
     }
 
-    /* 外部 SVG 圖檔樣式（自動將深色線條反白以配合夜空背景） */
+    /* 外部 SVG 圖檔樣式（自動將深色線條反白以配合深藍夜空背景） */
     .music-icon-btn img {
       width: 28px;
       height: 28px;
@@ -117,7 +115,7 @@
       width: var(--dot-size);
       height: var(--dot-size);
       border-radius: 50%;
-      background: #15803d;
+      background: #15803d; /* 樹葉預設綠色 */
       transition: background 0.3s, box-shadow 0.3s;
     }
 
@@ -143,7 +141,11 @@
       border-radius: 8px;
       background: #334155;
       color: #f8fafc;
-      font-size: 14px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -161,6 +163,11 @@
       z-index: 2;
     }
 
+    .credit .en-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
     .credit a {
       color: #cbd5e1;
       text-decoration: underline;
@@ -170,7 +177,7 @@
       color: #ffffff;
     }
 
-    /* 全螢幕飄雪容器 */
+    /* 全螢幕飄雪容器（pointer-events: none 確保不影響點擊） */
     .snow-container {
       position: fixed;
       inset: 0;
@@ -192,7 +199,7 @@
         transform: translate(0, -10px);
       }
       100% {
-        transform: translate(var(--drift, 80px), 105vh);
+        transform: translate(var(--drift, 90px), 105vh);
       }
     }
   </style>
@@ -201,12 +208,12 @@
 
   <!-- 背景氛圍裝飾文字 -->
   <div class="bg-text" aria-hidden="true">Merry Christmas</div>
-  
-  <!-- 飄雪特效層 -->
+
+  <!-- 全螢幕飄雪特效層 -->
   <div id="snowContainer" class="snow-container"></div>
 
-  <!-- 右上角無框極簡喇叭／靜音切換圖示 -->
-  <button id="musicBtn" class="music-icon-btn" type="button" aria-label="切換背景音樂">
+  <!-- 右上角無框極簡喇叭／靜音切換圖示（載入外部 SVG 圖檔） -->
+  <button id="musicBtn" class="music-icon-btn" type="button" aria-label="Toggle Music">
     <img id="musicIcon" src="volume_off.svg" alt="切換背景音樂">
   </button>
 
@@ -215,7 +222,7 @@
   <div id="tree"></div>
   <div class="trunk"></div>
 
-  <!-- 燈光閃爍控制 -->
+  <!-- 英文燈光控制按鈕 -->
   <div class="controls">
     <button id="lightBtn" class="ctrl-btn" type="button">Pause</button>
   </div>
@@ -223,19 +230,19 @@
   <!-- 背景音樂與出典標示 -->
   <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
   <div class="credit">
-    音楽：bgm-000595、出典：<a href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
+    音楽：<span class="en-italic">bgm-000595</span>、出典：<a class="en-italic" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener noreferrer">casper.tw/free-music/</a>
   </div>
 
   <script>
-    // 1. 建立 11 層聖誕樹（每層圓點數為 1 到 11 的連續整數，共 66 顆）
+    // 1. 建立 11 層聖誕樹（i = 0 到 10，每層圓點數為 i + 1，共 66 顆）
     const tree = document.getElementById('tree');
     const colors = ['#ef4444', '#facc15', '#38bdf8', '#f472b6', '#fb923c'];
     const dots = [];
 
-    for (let i = 1; i <= 11; i++) {
+    for (let i = 0; i < 11; i++) {
       const row = document.createElement('div');
       row.className = 'row';
-      for (let j = 0; j < i; j++) {
+      for (let j = 0; j < i + 1; j++) {
         const dot = document.createElement('div');
         dot.className = 'dot';
         row.appendChild(dot);
@@ -244,13 +251,13 @@
       tree.appendChild(row);
     }
 
-    // 2. 補回遺失的隨機亮燈函式
+    // 2. 單次隨機亮燈函式（每顆圓點有 35% 機率隨機發光）
     function blink() {
       dots.forEach(dot => {
         if (Math.random() < 0.35) {
           const color = colors[Math.floor(Math.random() * colors.length)];
           dot.style.background = color;
-          dot.style.boxShadow = `0 0 12px ${color}`;
+          dot.style.boxShadow = `0 0 calc(var(--dot-size) * 0.55) ${color}`;
         } else {
           dot.style.background = '#15803d';
           dot.style.boxShadow = 'none';
@@ -258,13 +265,13 @@
       });
     }
 
-    // 3. 不固定毫秒的隨機閃爍，並連動暫停／繼續按鈕（修正 id 為 lightBtn）
+    // 3. 不固定毫秒（200ms ~ 1000ms）遞迴閃爍與英文按鈕切換
     let timer = null;
     const lightBtn = document.getElementById('lightBtn');
 
     function loopBlink() {
       blink();
-      const randomMs = Math.floor(Math.random() * 800) + 600;
+      const randomMs = Math.floor(Math.random() * 800) + 200; // 200ms ~ 1000ms
       timer = setTimeout(loopBlink, randomMs);
     }
 
@@ -281,10 +288,15 @@
       }
     });
 
-    // 4. 背景音樂自動播放、首次點擊解鎖與外部 SVG 圖檔狀態同步（修正 unlockAudio 作用域）
+    // 4. 背景音樂自動播放、首次互動解鎖與外部 SVG 圖檔切換（volume_on.svg / volum_off.svg）
     const bgm = document.getElementById('bgm');
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
+
+    // 建立半透明香檳金提示文字（僅在瀏覽器阻擋自動播放時才顯示）
+    const hintEl = document.createElement('div');
+    hintEl.textContent = '♪ Click anywhere to play music';
+    hintEl.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,248,220,0.65);font-family:"Playfair Display",serif;font-style:italic;letter-spacing:0.05em;pointer-events:none;z-index:20;white-space:nowrap;transition:opacity 0.4s;';
 
     function updateMusicIcon(isPlaying) {
       musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
@@ -293,9 +305,10 @@
     const unlockAudio = () => {
       bgm.play().then(() => {
         updateMusicIcon(true);
+        hintEl.remove();
       }).catch(() => {});
       document.removeEventListener('click', unlockAudio);
-      document.removeEventListener('touchstart', unlockAudio);
+      document.removeEventListener('touchend', unlockAudio);
     };
 
     function startMusic() {
@@ -303,8 +316,10 @@
         updateMusicIcon(true);
       }).catch(() => {
         updateMusicIcon(false);
+        // 若瀏覽器阻擋自動播放，顯示引導小字並監聽點擊與 iOS 觸控放開（touchend）事件
+        document.body.appendChild(hintEl);
         document.addEventListener('click', unlockAudio);
-        document.addEventListener('touchstart', unlockAudio);
+        document.addEventListener('touchend', unlockAudio);
       });
     }
 
@@ -312,8 +327,10 @@
 
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      // 手動操作音樂按鈕後立即移除提示與全螢幕補播監聽，避免關閉音樂後點擊螢幕又自動播放
+      hintEl.remove();
       document.removeEventListener('click', unlockAudio);
-      document.removeEventListener('touchstart', unlockAudio);
+      document.removeEventListener('touchend', unlockAudio);
 
       if (bgm.paused) {
         bgm.play().then(() => {
@@ -330,14 +347,16 @@
     for (let i = 0; i < 60; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
-      const size = (Math.random() * 4 + 2).toFixed(1);
+      const size = (Math.random() * 4 + 2).toFixed(1); // 2px ~ 6px
       flake.style.width = `${size}px`;
       flake.style.height = `${size}px`;
+      // 起始位置往左側延伸至 -10vw，避免雪花向右斜飄時左上角出現無雪空隙
       flake.style.left = `${(Math.random() * 110 - 10).toFixed(1)}vw`;
+      // 每顆雪花設定 60px ~ 150px 的水平風吹偏移量，呈現自然斜度
       const drift = Math.floor(Math.random() * 91) + 60;
       flake.style.setProperty('--drift', `${drift}px`);
       flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-      const duration = (Math.random() * 6 + 6).toFixed(1);
+      const duration = (Math.random() * 6 + 6).toFixed(1); // 6s ~ 12s
       flake.style.animationDuration = `${duration}s`;
       flake.style.animationDelay = `-${(Math.random() * duration).toFixed(1)}s`;
       snowContainer.appendChild(flake);
