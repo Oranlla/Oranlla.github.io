@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡易聖誕樹</title>
+  <style>
+    /* 整體版面：深藍夜空背景與置中排列 */
+    body {
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    }
+
+    /* 頂部星星 */
+    .star {
+      font-size: 36px;
+      margin-bottom: 4px;
+      user-select: none;
+    }
+
+    /* 每一層樹葉的橫排容器 */
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    /* 樹葉／燈泡圓點 */
+    .dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #15803d; /* 樹葉預設綠色 */
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    /* 樹幹 */
+    .trunk {
+      width: 34px;
+      height: 44px;
+      background: #78350f;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+
+    /* 底部水平按鈕群組 */
+    .controls {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 簡潔深石板色控制按鈕 */
+    button {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #334155;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #475569;
+    }
+
+    /* 當找不到 bgm-000595.mp3 時顯示的本機音檔選取提示 */
+    .audio-helper {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      display: none;
+    }
+
+    .audio-helper span {
+      color: #38bdf8;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* 頁面底部音樂與出典標示 */
+    .credit {
+      margin-top: 22px;
+      color: #94a3b8;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .credit a {
+      color: #94a3b8;
+      text-decoration: underline;
+    }
+
+    .credit a:hover {
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 聖誕樹主體結構 -->
+  <div class="star">⭐</div>
+  <div id="tree"></div>
+  <div class="trunk"></div>
+
+  <!-- 燈光與背景音樂控制按鈕 -->
+  <div class="controls">
+    <button id="lightBtn">暫停燈光</button>
+    <button id="musicBtn">🎵 播放音樂</button>
+  </div>
+
+  <!-- 若同資料夾無 bgm-000595.mp3（如線上預覽環境），提供手動選擇本機音檔測試的提示 -->
+  <div id="audioHelper" class="audio-helper">
+    未偵測到 bgm-000595.mp3，<span id="pickFileText">點此選擇本機音訊檔試聽</span>
+  </div>
+  <input type="file" id="audioFileInput" accept="audio/*" style="display: none;">
+
+  <!-- 背景音樂播放器（請將下載的 bgm-000595.mp3 放在與此 HTML 相同的資料夾內） -->
+  <audio id="bgm" src="bgm-000595.mp3" loop preload="auto"></audio>
+
+  <!-- 音樂與出典標示 -->
+  <footer class="credit">
+    音楽：bgm-000595、出典：<a href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
+  </footer>
+
+  <script>
+    // ================= 1. 建立 11 層聖誕樹（每層圓點數為 1～11 連續整數） =================
+    const tree = document.getElementById('tree');
+    const colors = ['#ef4444', '#facc15', '#38bdf8', '#f472b6', '#fb923c']; // 燈泡顏色
+    const dots = [];
+
+    for (let i = 1; i <= 11; i++) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      for (let j = 0; j < i; j++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        row.appendChild(dot);
+        dots.push(dot);
+      }
+      tree.appendChild(row);
+    }
+
+    // ================= 2. 燈泡隨機閃爍邏輯 =================
+    function blink() {
+      dots.forEach(dot => {
+        if (Math.random() < 0.35) { // 35% 機率亮燈
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          dot.style.background = color;
+          dot.style.boxShadow = `0 0 12px ${color}`;
+        } else {
+          dot.style.background = '#15803d';
+          dot.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    // 啟動每 600ms 閃爍一次
+    blink();
+    let timer = setInterval(blink, 600);
+    const lightBtn = document.getElementById('lightBtn');
+
+    lightBtn.addEventListener('click', () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        lightBtn.textContent = '繼續燈光';
+      } else {
+        blink();
+        timer = setInterval(blink, 600);
+        lightBtn.textContent = '暫停燈光';
+      }
+    });
+
+    // ================= 3. 背景音樂播放與容錯控制 =================
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    const audioHelper = document.getElementById('audioHelper');
+    const pickFileText = document.getElementById('pickFileText');
+    const audioFileInput = document.getElementById('audioFileInput');
+
+    // 點擊播放／暫停音樂按鈕
+    musicBtn.addEventListener('click', async () => {
+      if (bgm.paused) {
+        try {
+          await bgm.play();
+          musicBtn.textContent = '⏸ 暫停音樂';
+          audioHelper.style.display = 'none';
+        } catch (err) {
+          // 若同目錄找不到 bgm-000595.mp3 或無法直接播放，顯示選取本機音檔的提示
+          audioHelper.style.display = 'block';
+        }
+      } else {
+        bgm.pause();
+        musicBtn.textContent = '🎵 播放音樂';
+      }
+    });
+
+    // 若音訊檔載入失敗（例如線上預覽環境無實體 mp3 檔），顯示提示讓使用者可手動選檔測試
+    bgm.addEventListener('error', () => {
+      audioHelper.style.display = 'block';
+    });
+
+    // 點擊提示文字開啟本機檔案選擇器
+    pickFileText.addEventListener('click', () => {
+      audioFileInput.click();
+    });
+
+    // 載入使用者選取的本機音訊檔並立即播放
+    audioFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      bgm.src = URL.createObjectURL(file);
+      try {
+        await bgm.play();
+        musicBtn.textContent = '⏸ 暫停音樂';
+        audioHelper.style.display = 'none';
+      } catch (err) {
+        musicBtn.textContent = '🎵 播放音樂';
+      }
+    });
+  </script>
+</body>
+</html>
