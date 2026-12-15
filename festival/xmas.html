@@ -152,9 +152,9 @@
       transition: background 0.14s ease-out, box-shadow 0.14s ease-out, transform 0.14s ease-out;
     }
 
-    /* 2. 結尾全層齊亮狀態：兩輪波浪結束後，全樹 66 顆燈泡同步燦爛閃耀一次 */
+    /* 2. 結尾全層齊亮狀態：兩輪波浪結束後，全樹 66 顆燈泡同步燦爛閃耀兩次 */
     .dot.champagne-finale {
-      animation: champagneFinale 0.95s ease-in-out forwards;
+      animation: champagneFinale 0.85s ease-in-out forwards;
     }
 
     @keyframes champagneFinale {
@@ -330,7 +330,7 @@
   <!-- 【彩蛋一觸發點】點擊頂部星星：隨機在「暴風雪(80%)」與「金色星塵(20%)」間切換，再點一次恢復一般飄雪 -->
   <div id="starBtn" class="star" role="button" tabindex="0" aria-label="切換飄雪彩蛋">⭐</div>
   <div id="tree"></div>
-  <!-- 【彩蛋二觸發點】點擊樹幹：香檳金由第 1 層到第 11 層依序點亮兩次，最後全樹閃耀一次結束 -->
+  <!-- 【彩蛋二觸發點】點擊樹幹：香檳金由第 1 層到第 11 層依序點亮兩次，最後全樹閃耀兩次結束 -->
   <div id="trunkBtn" class="trunk" role="button" tabindex="0" aria-label="觸發香檳金逐層燈光秀"></div>
 
   <!-- 燈光閃爍控制 -->
@@ -407,7 +407,7 @@
     // =========================================================================
     // 【彩蛋二 JS】樹幹點擊觸發「香檳金逐層瀑布流光燈光秀」
     //   - 階段一（兩輪波浪）：燈光從第 1 層到第 11 層依序點亮香檳金色，重複執行兩次
-    //   - 階段二（全層齊亮）：兩輪波浪結束後，全樹 11 層（66 顆燈泡）同時閃耀一次
+    //   - 階段二（全層齊亮）：兩輪波浪結束後，全樹 11 層（66 顆燈泡）連續閃耀兩次
     //   - 階段三（自動恢復）：閃耀結束後自動卸除特效並恢復原本的多彩隨機閃爍
     // =========================================================================
     const trunkBtn = document.getElementById('trunkBtn');
@@ -475,8 +475,8 @@
       });
 
       const STEP_MS = 150;   // 每層之間點亮的時間間隔（毫秒）
-      const HOLD_MS = 300;  // 單層維持香檳金亮度的持續時間（毫秒）
-      const WAVE_GAP = 160; // 第一輪結束到第二輪開始之間的停頓時間（毫秒）
+      const HOLD_MS = 300;   // 單層維持香檳金亮度的持續時間（毫秒）
+      const WAVE_GAP = 160;  // 第一輪結束到第二輪開始之間的停頓時間（毫秒）
       const TOTAL_LAYERS = rows.length; // 總共 11 層
 
       // --- 階段一：執行兩次由第 1 層（index 0）到第 11 層（index 10）的逐層點亮 ---
@@ -498,26 +498,26 @@
         });
       }
 
-    // --- 階段二：兩輪波浪結束後，全樹 11 層（66 顆燈泡）連續燦爛閃耀「兩次」 ---
-    const finaleStartTime = 2 * (TOTAL_LAYERS * STEP_MS + WAVE_GAP);
-    const SINGLE_FLASH_MS = 950; // 單次閃耀加上短暫間隔的時間（毫秒）
-    
-    for (let flash = 0; flash < 2; flash++) {
+      // --- 階段二：兩輪波浪結束後，全樹 11 層（66 顆燈泡）連續燦爛閃耀「兩次」 ---
+      const finaleStartTime = 2 * (TOTAL_LAYERS * STEP_MS + WAVE_GAP);
+      const SINGLE_FLASH_MS = 950; // 單次閃耀加上短暫間隔的時間（毫秒）
+
+      for (let flash = 0; flash < 2; flash++) {
+        showTimers.push(setTimeout(() => {
+          dots.forEach(dot => {
+            dot.classList.remove('champagne-wave', 'champagne-finale');
+            void dot.offsetWidth; // 強制瀏覽器重新計算樣式，確保第二次動畫能從 0% 重新播放
+            dot.classList.add('champagne-finale');
+          });
+        }, finaleStartTime + flash * SINGLE_FLASH_MS));
+      }
+
+      // --- 階段三：兩次全樹閃耀都結束後，自動恢復原本的隨機閃爍 ---
+      const totalShowDuration = finaleStartTime + 2 * SINGLE_FLASH_MS;
       showTimers.push(setTimeout(() => {
-        dots.forEach(dot => {
-          dot.classList.remove('champagne-wave', 'champagne-finale');
-          void dot.offsetWidth; // 強制瀏覽器重新計算樣式，確保第二次動畫能從 0% 重新播放
-          dot.classList.add('champagne-finale');
-        });
-      }, finaleStartTime + flash * SINGLE_FLASH_MS));
+        endChampagneShow(true);
+      }, totalShowDuration));
     }
-    
-    // --- 階段三：兩次全樹閃耀都結束後，自動恢復原本的隨機閃爍 ---
-    const totalShowDuration = finaleStartTime + 2 * SINGLE_FLASH_MS;
-    showTimers.push(setTimeout(() => {
-      endChampagneShow(true);
-    }, totalShowDuration));
-  }
 
     // 綁定樹幹的滑鼠點擊與無障礙鍵盤（Enter / 空白鍵）觸發事件
     trunkBtn.addEventListener('click', triggerChampagneShow);
@@ -603,7 +603,7 @@
 
     // =========================================================================
     // 【彩蛋一 JS】全螢幕斜向飄雪與頂部星星彩蛋（暴風雪 80% / 金色星塵 20% 隨機切換）
-    //   - 效能設計：預先建立 140 顆粒子 DOM（MAX_FLAKES），切換模式時僅調整顯示數量與樣式
+    //   - 效能設計：預先建立 160 顆粒子 DOM（MAX_FLAKES），切換模式時僅調整顯示數量與樣式
     //   - 互動邏輯：一般飄雪時點擊星星 -> 20% 機率星塵雨、80% 機率暴風雪；再點一次 -> 恢復一般飄雪
     // =========================================================================
     const snowContainer = document.getElementById('snowContainer');
@@ -613,7 +613,7 @@
     const flakes = [];
     let snowMode = 'normal'; // 目前天氣模式：'normal'（一般飄雪）| 'blizzard'（暴風雪）| 'stardust'（金色星塵）
 
-    // 預先生成 140 顆粒子節點放入容器
+    // 預先生成 160 顆粒子節點放入容器
     for (let i = 0; i < MAX_FLAKES; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
@@ -633,7 +633,7 @@
       if (mode === 'blizzard') starBtn.classList.add('mode-blizzard');
       if (mode === 'stardust') starBtn.classList.add('mode-stardust');
 
-      // 依模式決定啟用的粒子數量（暴風雪 140 顆、星塵 85 顆、一般飄雪 60 顆）
+      // 依模式決定啟用的粒子數量（暴風雪 160 顆、星塵 100 顆、一般飄雪 60 顆）
       const activeCount = mode === 'blizzard' ? 160 : (mode === 'stardust' ? 100 : 60);
 
       flakes.forEach((flake, idx) => {
