@@ -619,24 +619,23 @@
     /**
      * 觸發唯一一顆流星從右上往左下劃過夜空（精準經過星星下方約樹頂第 2 層位置），並播放較小聲的 shootingstar.mp3
      */
-    function triggerSingleShootingStar() {
+function triggerSingleShootingStar() {
       resetShootingStar();
       // 進入星塵雨 0.5 秒後劃過這一顆流星
       meteorTimer = setTimeout(() => {
         if (snowMode !== 'stardust') return;
 
-        // 動態取得樹頂由上往下數第 2 層（rows[1]）的垂直位置，回推右側出發點，確保斜飛時剛好穿過該層高度
+        // 直接取得樹頂由上往下數第 2 層（rows[1]）的垂直中心高度
         const secondRow = rows[1] && rows[1][0] ? rows[1][0].parentElement : null;
         if (secondRow) {
           const rect = secondRow.getBoundingClientRect();
           const targetCenterY = rect.top + rect.height / 2;
-          const startTopPx = Math.max(8, targetCenterY - (window.innerWidth * 0.5) * Math.tan(32 * Math.PI / 180));
-          shootingStar.style.top = `${startTopPx.toFixed(1)}px`;
+          shootingStar.style.top = `${targetCenterY.toFixed(1)}px`;
         } else {
-          shootingStar.style.top = '18vh';
+          shootingStar.style.top = '22vh';
         }
 
-        void shootingStar.offsetWidth; // 強制瀏覽器重繪，確保每次進入星塵雨都能完整播放動畫
+        void shootingStar.offsetWidth; // 強制瀏覽器重繪
         shootingStar.classList.add('fly');
 
         // 若未按靜音且未暫停，以較柔和音量（0.35）播放流星劃過音效
