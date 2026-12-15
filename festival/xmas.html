@@ -93,7 +93,7 @@
       width: var(--dot-size);
       height: var(--dot-size);
       border-radius: 50%;
-      background: #15803d; /* 樹葉預設綠色 */
+      background: #15803d;
       transition: background 0.3s, box-shadow 0.3s;
     }
 
@@ -146,7 +146,7 @@
       color: #ffffff;
     }
 
-    /* 全螢幕飄雪容器（pointer-events: none 確保不影響點擊） */
+    /* 全螢幕飄雪容器 */
     .snow-container {
       position: fixed;
       inset: 0;
@@ -165,10 +165,10 @@
 
     @keyframes fall {
       0% {
-        transform: translateY(-10px);
+        transform: translate(0, -10px);
       }
       100% {
-        transform: translateY(105vh);
+        transform: translate(var(--drift, 80px), 105vh);
       }
     }
   </style>
@@ -178,9 +178,9 @@
   <!-- 飄雪特效層 -->
   <div id="snowContainer" class="snow-container"></div>
 
-  <!-- 右上角無框極簡喇叭／靜音切換圖示（載入外部 SVG 圖檔） -->
+  <!-- 右上角無框極簡喇叭／靜音切換圖示 -->
   <button id="musicBtn" class="music-icon-btn" type="button" aria-label="切換背景音樂">
-    <img id="musicIcon" src="volume_on.svg" alt="切換背景音樂">
+    <img id="musicIcon" src="volum_off.svg" alt="切換背景音樂">
   </button>
 
   <!-- 聖誕樹主體 -->
@@ -217,55 +217,67 @@
       tree.appendChild(row);
     }
 
+    // 2. 補回遺失的隨機亮燈函式
+    function blink() {
+      dots.forEach(dot => {
+        if (Math.random() < 0.35) {
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          dot.style.background = color;
+          dot.style.boxShadow = `0 0 12px ${color}`;
+        } else {
+          dot.style.background = '#15803d';
+          dot.style.boxShadow = 'none';
+        }
+      });
+    }
 
-    // 2. 不固定毫秒的隨機閃爍，並連動暫停／繼續按鈕
+    // 3. 不固定毫秒的隨機閃爍，並連動暫停／繼續按鈕（修正 id 為 lightBtn）
     let timer = null;
-    const btn = document.getElementById('btn');
-    
+    const lightBtn = document.getElementById('lightBtn');
+
     function loopBlink() {
       blink();
-      // 每次隨機產生 200 ~ 1000 毫秒的間隔（可依需求調整數字）
       const randomMs = Math.floor(Math.random() * 800) + 600;
       timer = setTimeout(loopBlink, randomMs);
     }
-    
-    // 啟動隨機間隔閃爍
+
     loopBlink();
-    
-    btn.addEventListener('click', () => {
+
+    lightBtn.addEventListener('click', () => {
       if (timer) {
-        clearTimeout(timer); // 注意：這裡必須從 clearInterval 改成 clearTimeout
+        clearTimeout(timer);
         timer = null;
-        btn.textContent = 'Resume'; // 若使用中文請填 '繼續燈光'
+        lightBtn.textContent = 'Resume';
       } else {
         loopBlink();
-        btn.textContent = 'Pause';  // 若使用中文請填 '暫停燈光'
+        lightBtn.textContent = 'Pause';
       }
     });
 
-    // 3. 背景音樂自動播放、首次點擊解鎖與外部 SVG 圖檔狀態同步
+    // 4. 背景音樂自動播放、首次點擊解鎖與外部 SVG 圖檔狀態同步（修正 unlockAudio 作用域）
     const bgm = document.getElementById('bgm');
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
 
-    // 根據播放狀態切換 volume_on.svg 與 volume_off.svg
     function updateMusicIcon(isPlaying) {
-      musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
+      musicIcon.src = isPlaying ? 'volume_on.svg' : 'volum_off.svg';
     }
-    
+
+    const unlockAudio = () => {
+      bgm.play().then(() => {
+        updateMusicIcon(true);
+      }).catch(() => {});
+      document.removeEventListener('click', unlockAudio);
+      document.removeEventListener('touchstart', unlockAudio);
+    };
+
     function startMusic() {
       bgm.play().then(() => {
         updateMusicIcon(true);
       }).catch(() => {
         updateMusicIcon(false);
-        // 若瀏覽器阻擋自動播放，等待訪客第一次點擊或觸控畫面時自動解鎖啟動
-        const unlockAudio = () => {
-          bgm.play().then(() => {
-            updateMusicIcon(true);
-          }).catch(() => {});
-        };
-        document.addEventListener('click', unlockAudio, { once: true });
-        document.addEventListener('touchstart', unlockAudio, { once: true });
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('touchstart', unlockAudio);
       });
     }
 
@@ -273,7 +285,6 @@
 
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      // 手動操作音樂按鈕後立即移除全螢幕補播監聽，避免關閉音樂後點擊螢幕又自動播放
       document.removeEventListener('click', unlockAudio);
       document.removeEventListener('touchstart', unlockAudio);
 
@@ -287,21 +298,19 @@
       }
     });
 
-    // 4. 產生 60 顆全螢幕斜向輕柔飄雪
+    // 5. 產生 60 顆全螢幕斜向輕柔飄雪
     const snowContainer = document.getElementById('snowContainer');
     for (let i = 0; i < 60; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
-      const size = (Math.random() * 4 + 2).toFixed(1); // 2px ~ 6px
+      const size = (Math.random() * 4 + 2).toFixed(1);
       flake.style.width = `${size}px`;
       flake.style.height = `${size}px`;
-      // 起始位置往左側延伸至 -10vw，避免雪花向右斜飄時左上角出現無雪空隙
       flake.style.left = `${(Math.random() * 110 - 10).toFixed(1)}vw`;
-      // 每顆雪花設定 60px ~ 150px 的水平風吹偏移量，呈現自然斜度
       const drift = Math.floor(Math.random() * 91) + 60;
       flake.style.setProperty('--drift', `${drift}px`);
       flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-      const duration = (Math.random() * 6 + 6).toFixed(1); // 6s ~ 12s
+      const duration = (Math.random() * 6 + 6).toFixed(1);
       flake.style.animationDuration = `${duration}s`;
       flake.style.animationDelay = `-${(Math.random() * duration).toFixed(1)}s`;
       snowContainer.appendChild(flake);
