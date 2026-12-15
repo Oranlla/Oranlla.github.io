@@ -653,6 +653,7 @@ function triggerSingleShootingStar() {
      */
     function setSnowstormSound(active) {
       if (active && !userMuted) {
+        snowstormAudio.volume = 0.6;
         snowstormAudio.play().catch(() => {});
       } else {
         snowstormAudio.pause();
