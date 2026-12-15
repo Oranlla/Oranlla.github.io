@@ -146,7 +146,7 @@
     /* ================= 【彩蛋二 CSS】樹幹香檳金逐層瀑布流光燈光秀（柔和調暗版） ================= */
     /* 1. 逐層點亮狀態：當波浪掃過該層時，燈泡轉為沉穩暖琥珀金並微幅放大 */
     .dot.champagne-wave {
-      background: #ca8a04 !important;
+      background: #facc15 !important;
       box-shadow: 0 0 8px rgba(234, 179, 8, 0.45), 0 0 14px rgba(202, 138, 4, 0.25) !important;
       transform: scale(1.05);
       transition: background 0.14s ease-out, box-shadow 0.14s ease-out, transform 0.14s ease-out;
@@ -164,7 +164,7 @@
         transform: scale(1);
       }
       45% {
-        background: #ca8a04;
+        background: #facc15;
         box-shadow: 0 0 12px rgba(234, 179, 8, 0.55), 0 0 20px rgba(202, 138, 4, 0.35);
         transform: scale(1.08);
       }
@@ -373,7 +373,7 @@
 
   <!-- 飄雪／星塵／流星特效層 -->
   <div id="snowContainer" class="snow-container">
-    <!-- 【彩蛋一元素】星塵模式觸發時劃過夜空的唯一一顆流星 -->
+    <!-- 【彩蛋一元素】星塵模式觸發時劃過夜空的唯一一顆流星（經過星星下方約第 2 層樹葉處） -->
     <div id="shootingStar" class="shooting-star" aria-hidden="true"></div>
   </div>
 
@@ -396,8 +396,8 @@
 
   <!-- 背景音樂、暴風雪音效、流星音效、出典標示與提示文字 -->
   <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
-  <audio id="snowstormAudio" src="snowstorm.mp3" loop preload="auto"></audio>
-  <audio id="shootingStarAudio" src="shootingstar.mp3" preload="auto"></audio>
+  <audio id="snowstormAudio" src="snowstorm.mp3" loop></audio>
+  <audio id="shootingStarAudio" src="shootingstar.mp3"></audio>
   <div class="credit">
     音楽：<span class="en-font">bgm-000595</span>、出典：<a class="en-font" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
   </div>
@@ -456,7 +456,7 @@
 
     function loopBlink() {
       blink();
-      const randomMs = Math.floor(Math.random() * 800) + 400; // 250ms ~ 1050ms 隨機間隔
+      const randomMs = Math.floor(Math.random() * 800) + 250; // 250ms ~ 1050ms 隨機間隔
       timer = setTimeout(loopBlink, randomMs);
     }
 
@@ -590,7 +590,7 @@
     // =========================================================================
     // 【彩蛋一 JS】全螢幕斜向飄雪、暴風雪音效（snowstorm.mp3）、星塵雨（含單顆流星與 shootingstar.mp3）與頂部星星彩蛋
     //   - 天氣機率：一般飄雪時點擊星星 -> 20% 機率金色星塵雨（附一顆流星與 shootingstar.mp3）、80% 機率冬季暴風雪（循環播放 snowstorm.mp3）
-    //   - 單顆流星：每次進入星塵雨模式時，延遲 0.5 秒後只劃過唯一一顆流星並同步播放音效
+    //   - 流星軌道：動態根據樹頂由上往下數第 2 層（rows[1]）的畫面座標推算右側出發點，確保精準劃過星星下方
     // =========================================================================
     const snowContainer = document.getElementById('snowContainer');
     const starBtn = document.getElementById('starBtn');
@@ -617,20 +617,31 @@
     }
 
     /**
-     * 觸發唯一一顆流星從右上往左下劃過夜空，並同步播放 shootingstar.mp3（不重複播放）
+     * 觸發唯一一顆流星從右上往左下劃過夜空（精準經過星星下方約樹頂第 2 層位置），並播放較小聲的 shootingstar.mp3
      */
     function triggerSingleShootingStar() {
       resetShootingStar();
       // 進入星塵雨 0.5 秒後劃過這一顆流星
       meteorTimer = setTimeout(() => {
         if (snowMode !== 'stardust') return;
-        // 隨機設定在夜空上半部（6vh ~ 26vh）出現
-        shootingStar.style.top = `${(Math.random() * 20 + 6).toFixed(1)}vh`;
+
+        // 動態取得樹頂由上往下數第 2 層（rows[1]）的垂直位置，回推右側出發點，確保斜飛時剛好穿過該層高度
+        const secondRow = rows[1] && rows[1][0] ? rows[1][0].parentElement : null;
+        if (secondRow) {
+          const rect = secondRow.getBoundingClientRect();
+          const targetCenterY = rect.top + rect.height / 2;
+          const startTopPx = Math.max(8, targetCenterY - (window.innerWidth * 0.5) * Math.tan(32 * Math.PI / 180));
+          shootingStar.style.top = `${startTopPx.toFixed(1)}px`;
+        } else {
+          shootingStar.style.top = '18vh';
+        }
+
         void shootingStar.offsetWidth; // 強制瀏覽器重繪，確保每次進入星塵雨都能完整播放動畫
         shootingStar.classList.add('fly');
 
-        // 若未按靜音且未暫停，從頭播放流星劃過音效
+        // 若未按靜音且未暫停，以較柔和音量（0.35）播放流星劃過音效
         if (!userMuted && (timer !== null || isChampagneShow)) {
+          shootingStarAudio.volume = 0.35;
           shootingStarAudio.currentTime = 0;
           shootingStarAudio.play().catch(() => {});
         }
