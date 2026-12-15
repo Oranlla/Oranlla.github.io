@@ -30,6 +30,30 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
     }
 
+    /* 背景氛圍裝飾字樣：Merry Christmas */
+    .bg-text {
+      /* --- 1. 定位與圖層層級 --- */
+      position: fixed;                     /* 固定相對於瀏覽器視窗位置，不隨畫面捲動而移動 */
+      top: 50%;                            /* 將元素左上角對齊視窗垂直正中央（50% 處） */
+      left: 50%;                           /* 將元素左上角對齊視窗水平正中央（50% 處） */
+      transform: translate(-50%, -50%);    /* 往左、往上各自拉回自身寬高的 50%，實現精準正中央對齊 */
+      z-index: 0;                          /* 圖層順序設為最底層，確保不會遮擋前方的飄雪（z-index: 1）與聖誕樹（z-index: 2） */
+    
+      /* --- 2. 防止干擾互動與排版 --- */
+      pointer-events: none;                /* 讓滑鼠點擊與觸控「穿透」此文字，不會影響後方或重疊處的按鈕操作 */
+      user-select: none;                   /* 禁止使用者反白選取這段裝飾文字，避免誤觸時出現藍色選取框 */
+      white-space: nowrap;                 /* 強制文字保持在同一行，即使螢幕變窄也不會自動折行 */
+    
+      /* --- 3. 字體風格、響應式大小與氛圍光暈 --- */
+      font-family: 'Playfair Display', serif; /* 使用引入的 Google 襯線字體 Playfair Display */
+      font-style: italic;                  /* 設定為優雅的斜體字樣 */
+      font-weight: 700;                    /* 設定為粗體（700），讓字體輪廓在深色背景中依然清晰 */
+      font-size: clamp(2.8rem, 9.5vw, 7rem); /* 響應式字體大小：隨螢幕寬度（9.5vw）縮放，最小不低於 2.8rem、最大不超過 7rem */
+      letter-spacing: 0.04em;              /* 稍微拉開字母之間的間距（字距），提升質感與閱讀呼吸感 */
+      color: rgba(255, 248, 220, 0.11);    /* 香檳米白色（RGB: 255, 248, 220），透明度僅 11%（0.11），呈現若隱若現的水印感 */
+      text-shadow: 0 0 28px rgba(255, 248, 220, 0.14); /* 加上擴散半徑 28px、透明度 14% 的同色系外發光，營造柔和氛圍光暈 */
+    }
+    
     /* 右上角無框極簡喇叭圖示按鈕 */
     .music-icon-btn {
       position: fixed;
@@ -175,12 +199,15 @@
 </head>
 <body>
 
+  <!-- 背景氛圍裝飾文字 -->
+  <div class="bg-text" aria-hidden="true">Merry Christmas</div>
+  
   <!-- 飄雪特效層 -->
   <div id="snowContainer" class="snow-container"></div>
 
   <!-- 右上角無框極簡喇叭／靜音切換圖示 -->
   <button id="musicBtn" class="music-icon-btn" type="button" aria-label="切換背景音樂">
-    <img id="musicIcon" src="volum_off.svg" alt="切換背景音樂">
+    <img id="musicIcon" src="volume_off.svg" alt="切換背景音樂">
   </button>
 
   <!-- 聖誕樹主體 -->
@@ -260,7 +287,7 @@
     const musicIcon = document.getElementById('musicIcon');
 
     function updateMusicIcon(isPlaying) {
-      musicIcon.src = isPlaying ? 'volume_on.svg' : 'volum_off.svg';
+      musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
     }
 
     const unlockAudio = () => {
