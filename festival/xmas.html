@@ -292,12 +292,7 @@
 
     let timer = null;
     let userMuted = false; // 紀錄使用者是否透過右上角喇叭手動靜音
-
-    // 建立半透明香檳金提示文字（僅在瀏覽器阻擋自動播放時才會顯示）
-    const hintEl = document.createElement('div');
-    hintEl.textContent = '♪ Click anywhere to play music';
-    hintEl.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:20px;color:rgba(255,248,220,0.65);font-family:"Playfair Display",serif;font-style:italic;letter-spacing:0.05em;pointer-events:none;z-index:20;white-space:nowrap;transition:opacity 0.4s;';
-
+   
     // 根據播放狀態切換 volume_on.svg 與 volum_off.svg
     function updateMusicIcon(isPlaying) {
       musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
