@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數學選題</title>
+
+  <!-- 讓網頁支援顯示數學公式（用 $...$ 包起來即可） -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+      margin: 0;
+      padding: 20px 14px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 頂部標頭卡片 */
+    .header {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    /* 單元分隔深色方框 */
+    .unit-box {
+      background: #334155;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin: 22px 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* 一題一個方框 */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* 題目下方的日期資訊（比題目小兩號） */
+    .meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.82rem;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+
+<body>
+  <div class="container">
+
+    <!-- 頂部標頭 -->
+    <div class="header">
+      <h1>數學選題</h1>
+    </div>
+
+    <!-- 單元 1 -->
+    <div class="unit-box">課本補充</div>
+
+    <!-- 第 1 題 -->
+    <div class="card">
+      <strong>1.</strong> 若$abc=1$，解$x$的方程式$\frac{x}{1+a+ab} + \frac{x}{1+b+bc} + \frac{x}{1+c+ca} = 2026$，$x=$？
+      <div class="meta">
+        出題日期：2026/12/20<br>
+        繳交期限：2026/12/24
+      </div>
+    </div>
+
+    <!-- 單元 2（放在題目中間） -->
+    <div class="unit-box">測試</div>
+
+    <!-- 第 2 題 -->
+    <div class="card">
+      <strong>2.</strong> 化簡下列算式：$$\frac{\sqrt{12} + \sqrt{27}}{\sqrt{3}}$$
+      <div class="meta">
+        出題日期：2026/12/32<br>
+        繳交期限：2026/12/32
+      </div>
+    </div>
+
+    <!-- 第 3 題 -->
+    <div class="card">
+      <strong>3.</strong> 已知線型函數 $y = ax + b$ 通過 $(1, 5)$ 與 $(3, 11)$，求 $a + b$ 的值。
+      <div class="meta">
+        出題日期：2026/12/32<br>
+        繳交期限：2026/12/32
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
