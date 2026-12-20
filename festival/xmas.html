@@ -41,7 +41,9 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 0;
-      pointer-events: none;
+      /* 【新增 / 修改：彩蛋三】改為可點擊，但不顯示任何多餘文字提示 */
+      pointer-events: auto;
+      cursor: pointer;
       user-select: none;
       white-space: nowrap;
       font-family: 'Playfair Display', serif;
@@ -51,6 +53,27 @@
       letter-spacing: 0.04em;
       color: rgba(255, 248, 220, 0.11);
       text-shadow: 0 0 28px rgba(255, 248, 220, 0.14);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    /* 【新增 / 修改：彩蛋三】點擊 Merry Christmas 時的微微變色回饋 */
+    .bg-text.pulse-color {
+      animation: bgTextPulse 0.45s ease-out;
+    }
+
+    @keyframes bgTextPulse {
+      0% {
+        color: rgba(255, 248, 220, 0.11);
+        text-shadow: 0 0 28px rgba(255, 248, 220, 0.14);
+      }
+      40% {
+        color: rgba(243, 226, 179, 0.34);
+        text-shadow: 0 0 36px rgba(243, 226, 179, 0.45);
+      }
+      100% {
+        color: rgba(255, 248, 220, 0.11);
+        text-shadow: 0 0 28px rgba(255, 248, 220, 0.14);
+      }
     }
 
     /* 右上角無框極簡喇叭圖示按鈕 */
@@ -94,12 +117,11 @@
       line-height: 1;
       margin-bottom: calc(var(--dot-size) * 0.2);
       user-select: none;
-      cursor: pointer; /* 顯示手型游標，暗示可點擊互動 */
+      cursor: pointer;
       z-index: 2;
       transition: transform 0.25s ease, filter 0.35s ease;
     }
 
-    /* 滑鼠懸停與按下時的微幅縮放與金光回饋 */
     .star:hover {
       transform: scale(1.15);
       filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7));
@@ -109,12 +131,10 @@
       transform: scale(0.95) rotate(-12deg);
     }
 
-    /* 處於「冬季暴風雪」彩蛋模式時，星星散發冰藍色光暈 */
     .star.mode-blizzard {
       filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.95));
     }
 
-    /* 處於「金色星塵雨」彩蛋模式時，星星散發暖金色強光 */
     .star.mode-stardust {
       filter: drop-shadow(0 0 16px rgba(250, 204, 21, 1));
     }
@@ -143,8 +163,7 @@
       transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
     }
 
-    /* ================= 【彩蛋二 CSS】樹幹香檳金逐層瀑布流光燈光秀（柔和調暗版） ================= */
-    /* 1. 逐層點亮狀態：當波浪掃過該層時，燈泡轉為沉穩暖琥珀金並微幅放大 */
+    /* ================= 【彩蛋二 CSS】樹幹香檳金逐層瀑布流光燈光秀 ================= */
     .dot.champagne-wave {
       background: #facc15 !important;
       box-shadow: 0 0 8px rgba(234, 179, 8, 0.45), 0 0 14px rgba(202, 138, 4, 0.25) !important;
@@ -152,7 +171,6 @@
       transition: background 0.14s ease-out, box-shadow 0.14s ease-out, transform 0.14s ease-out;
     }
 
-    /* 2. 結尾全層齊亮狀態：兩輪波浪結束後，全樹 66 顆燈泡同步溫潤閃耀兩次 */
     .dot.champagne-finale {
       animation: champagneFinale 0.85s ease-in-out forwards;
     }
@@ -175,7 +193,6 @@
       }
     }
 
-    /* 樹幹本體樣式：加入 cursor: pointer 作為隱藏互動觸發點 */
     .trunk {
       width: calc(var(--dot-size) * 1.5);
       height: calc(var(--dot-size) * 1.9);
@@ -197,14 +214,13 @@
       transform: scale(0.96);
     }
 
-    /* 香檳金燈光秀進行期間，樹幹本身呈現亮棕色與暖金微光 */
     .trunk.active-show {
       background: #92400e;
       box-shadow: 0 0 14px rgba(234, 179, 8, 0.65);
     }
     /* ===================================================================== */
 
-    /* 燈光控制按鈕（套用 Italic Playfair Display） */
+    /* 燈光控制按鈕 */
     .controls {
       margin-top: clamp(10px, 2vh, 20px);
       z-index: 2;
@@ -253,7 +269,7 @@
       color: #ffffff;
     }
 
-    /* 點擊播放提示（位於音樂出典下方，預留高度避免消失時版面跳動） */
+    /* 點擊播放提示 */
     .music-hint {
       margin-top: 6px;
       font-family: 'Playfair Display', serif;
@@ -286,7 +302,6 @@
       animation: fall linear infinite;
     }
 
-    /* 【彩蛋一 CSS】星塵模式下疊加微光閃爍（僅動畫 opacity，不干擾 fall 的 transform 位移） */
     .snowflake.stardust {
       animation-name: fall, twinkle;
       animation-timing-function: linear, ease-in-out;
@@ -294,59 +309,45 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translate(0, -10px);
-      }
-      100% {
-        transform: translate(var(--drift, 80px), 105vh);
-      }
+      0% { transform: translate(0, -10px); }
+      100% { transform: translate(var(--drift, 80px), 105vh); }
     }
 
-    /* 星塵明暗閃爍關鍵影格 */
     @keyframes twinkle {
-      0%, 100% {
-        opacity: 0.35;
-      }
-      50% {
-        opacity: 1;
-      }
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
 
-/* ================= 【彩蛋一 CSS】星塵雨專屬單顆流星樣式 ================= */
-    /* 流星本體為細長漸層光帶，改以畫面水平中心 (left: 50%) 為基準，確保永遠精準橫跨樹頂第 2 層 */
-/* 1. 放大流星光尾（原本 width: 150px; height: 2px;） */
+    /* ================= 【彩蛋一 CSS】星塵雨專屬單顆流星樣式 ================= */
     .shooting-star {
       position: fixed;
       top: 0;
       left: 50%;
-      width: 240px;  /* ◀ 光尾拉長至 240px（想再更長可調為 280px ~ 320px） */
-      height: 3.5px; /* ◀ 光帶加粗至 3.5px（原本 2px） */
+      width: 240px;
+      height: 3.5px;
       background: linear-gradient(90deg, rgba(255, 251, 235, 0.98) 0%, rgba(253, 224, 71, 0.65) 40%, rgba(253, 224, 71, 0) 100%);
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* 2. 放大流星前端的暖白金光點頭部（原本 width: 5px; height: 5px;） */
     .shooting-star::before {
       content: '';
       position: absolute;
       left: -4px;
       top: 50%;
       transform: translateY(-50%);
-      width: 9px;    /* ◀ 星核直徑放大為 9px（原本 5px） */
-      height: 9px;   /* ◀ 星核直徑放大為 9px */
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #fffbeb;
-      box-shadow: 0 0 14px #fef08a, 0 0 28px #facc15, 0 0 40px rgba(250, 204, 21, 0.6); /* 光暈同步放大 */
+      box-shadow: 0 0 14px #fef08a, 0 0 28px #facc15, 0 0 40px rgba(250, 204, 21, 0.6);
     }
 
-    /* 啟動單次流星劃過動畫（保留您設定的 2s 速度） */
     .shooting-star.fly {
       animation: shootAcross 2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
     }
 
-    /* 從第 2 層樹葉的右上方斜飛穿過正中央，再向左下方消逝（先位移再旋轉，高度才不會掉到畫面底部） */
     @keyframes shootAcross {
       0% {
         opacity: 0;
@@ -363,17 +364,114 @@
         transform: translate(-340px, 212px) rotate(-32deg);
       }
     }
+
+    /* ================= 【新增 / 修改：彩蛋三 CSS】垂直金色光線與深藍祝福視窗 ================= */
+    /* 1. 垂直金色光線：從第 8 層最右邊樹葉垂落至樹幹底部消失 */
+    .dropped-gift {
+      position: fixed;
+      width: 2.5px;
+      height: 70px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(253, 224, 71, 0) 0%,
+        rgba(253, 224, 71, 0.72) 65%,
+        rgba(255, 251, 235, 0.98) 100%
+      );
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+      z-index: 4;
+      pointer-events: none;
+      /* --drop-dist 由 JS 動態計算至樹幹底部 */
+      animation: giftLineDropToTrunk 1.8s ease-in forwards;
+    }
+
+    @keyframes giftLineDropToTrunk {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      12% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(var(--drop-dist, 160px));
+      }
+    }
+
+    /* 2. 祝福視窗遮罩 */
+    .rainbow-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .rainbow-modal-overlay.show {
+      display: flex;
+      animation: modalFadeIn 0.35s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* 3. 祝福視窗本體：與背景同色系但略淺 (#1e293b) */
+    .rainbow-card {
+      max-width: 360px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 32px 26px 24px;
+      text-align: center;
+      background: #1e293b;
+      border: 1.5px solid rgba(243, 226, 179, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 4. 淡金色祝福詞字體 (#f3e2b3) */
+    .rainbow-text {
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 500;
+      color: #f3e2b3;
+      margin: 0 0 24px;
+    }
+
+    .rainbow-close-btn {
+      border: 1px solid rgba(243, 226, 179, 0.45);
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      background: #e6cf95;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .rainbow-close-btn:hover {
+      background: #f3e2b3;
+      transform: translateY(-1px);
+    }
     /* ===================================================================== */
   </style>
 </head>
 <body>
 
-  <!-- 背景氛圍文字 -->
-  <div class="bg-text" aria-hidden="true">Merry Christmas</div>
+  <!-- 【新增 / 修改：彩蛋三】補上 id="bgText"，作為連點三下隱藏觸發點 -->
+  <div id="bgText" class="bg-text" aria-hidden="true">Merry Christmas</div>
 
   <!-- 飄雪／星塵／流星特效層 -->
   <div id="snowContainer" class="snow-container">
-    <!-- 【彩蛋一元素】星塵模式觸發時劃過夜空的唯一一顆流星（經過星星下方約第 2 層樹葉處） -->
     <div id="shootingStar" class="shooting-star" aria-hidden="true"></div>
   </div>
 
@@ -383,10 +481,8 @@
   </button>
 
   <!-- 聖誕樹主體 -->
-  <!-- 【彩蛋一觸發點】點擊頂部星星：隨機在「暴風雪(80%＋snowstorm.mp3)」與「金色星塵(20%＋單顆流星與shootingstar.mp3)」間切換，再點一次恢復一般飄雪 -->
   <div id="starBtn" class="star" role="button" tabindex="0" aria-label="切換飄雪彩蛋">⭐</div>
   <div id="tree"></div>
-  <!-- 【彩蛋二觸發點】點擊樹幹：香檳金由第 1 層到第 11 層依序點亮兩次，最後全樹溫潤閃耀兩次結束 -->
   <div id="trunkBtn" class="trunk" role="button" tabindex="0" aria-label="觸發香檳金逐層燈光秀"></div>
 
   <!-- 燈光閃爍控制 -->
@@ -394,21 +490,32 @@
     <button id="lightBtn" class="ctrl-btn" type="button">Pause</button>
   </div>
 
-  <!-- 背景音樂、暴風雪音效、流星音效、出典標示與提示文字 -->
+  <!-- 背景音樂、暴風雪音效、流星音效與【新增：彩蛋三 xmasbell.mp3 音效】 -->
   <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
   <audio id="snowstormAudio" src="snowstorm.mp3" loop></audio>
   <audio id="shootingStarAudio" src="shootingstar.mp3"></audio>
+  <!-- 【新增 / 修改：彩蛋三】3 秒聖誕鈴聲音檔 -->
+  <audio id="xmasBellAudio" src="xmasbell.mp3" preload="auto"></audio>
+
   <div class="credit">
     音楽：<span class="en-font">bgm-000595</span>、出典：<a class="en-font" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
   </div>
   <div id="musicHint" class="music-hint">♪ Click anywhere to play music</div>
 
+  <!-- 【新增 / 修改：彩蛋三 HTML】祝福提示視窗（僅顯示祝福詞與收下祝福按鈕，不顯示脈輪標籤） -->
+  <div id="rainbowModal" class="rainbow-modal-overlay" role="dialog" aria-modal="true" aria-label="聖誕祝福">
+    <div class="rainbow-card">
+      <p id="rainbowText" class="rainbow-text"></p>
+      <button id="rainbowCloseBtn" class="rainbow-close-btn" type="button">Embrace</button>
+    </div>
+  </div>
+
   <script>
-    // 1. 建立 11 層聖誕樹（每層圓點數為 1 到 11 的連續整數，共 66 顆）
+    // 1. 建立 11 層聖誕樹（共 66 顆）
     const tree = document.getElementById('tree');
     const colors = ['#ef4444', '#facc15', '#38bdf8', '#f472b6', '#fb923c'];
-    const dots = []; // 一維陣列：保存全部 66 顆燈泡 DOM 參照（供隨機閃爍與全樹齊亮使用）
-    const rows = []; // 二維陣列：依第 1 層至第 11 層分組保存燈泡（供樹幹彩蛋逐層點亮使用）
+    const dots = [];
+    const rows = [];
 
     for (let i = 1; i <= 11; i++) {
       const row = document.createElement('div');
@@ -444,19 +551,19 @@
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
     const musicHint = document.getElementById('musicHint');
-    let userMuted = false; // 記錄使用者是否手動按喇叭靜音
+    let userMuted = false;
 
     function updateMusicIcon(isPlaying) {
       musicIcon.src = isPlaying ? 'volume_on.svg' : 'volume_off.svg';
     }
 
-    // 4. 不固定毫秒的隨機閃爍，並連動音樂暫停／恢復（保留原本音量）
+    // 4. 不固定毫秒的隨機閃爍
     let timer = null;
     const lightBtn = document.getElementById('lightBtn');
 
     function loopBlink() {
       blink();
-      const randomMs = Math.floor(Math.random() * 800) + 250; // 250ms ~ 1050ms 隨機間隔
+      const randomMs = Math.floor(Math.random() * 800) + 250;
       timer = setTimeout(loopBlink, randomMs);
     }
 
@@ -464,17 +571,11 @@
 
     // =========================================================================
     // 【彩蛋二 JS】樹幹點擊觸發「香檳金逐層瀑布流光燈光秀」
-    //   - 階段一（兩輪波浪）：燈光從第 1 層到第 11 層依序點亮暖香檳金，重複執行兩次
-    //   - 階段二（全層齊亮）：兩輪波浪結束後，全樹 11 層（66 顆燈泡）連續閃耀兩次
-    //   - 階段三（自動恢復）：閃耀結束後自動卸除特效並恢復原本的多彩隨機閃爍
     // =========================================================================
     const trunkBtn = document.getElementById('trunkBtn');
-    let isChampagneShow = false; // 標記目前是否正在進行樹幹燈光秀
-    let showTimers = [];         // 集中管理所有排程計時器 ID，方便中斷或重新觸發時清除
+    let isChampagneShow = false;
+    let showTimers = [];
 
-    /**
-     * 清除樹幹燈光秀的所有排程計時器與燈泡特效類別
-     */
     function clearChampagneTimers() {
       showTimers.forEach(id => clearTimeout(id));
       showTimers = [];
@@ -483,19 +584,14 @@
       });
     }
 
-    /**
-     * 結束樹幹燈光秀並恢復原本狀態
-     * @param {boolean} resumeBlinking - true 代表自動恢復隨機閃爍；false 代表使用者按了 Pause 需全暗暫停
-     */
     function endChampagneShow(resumeBlinking = true) {
       clearChampagneTimers();
       isChampagneShow = false;
       trunkBtn.classList.remove('active-show');
 
       if (resumeBlinking) {
-        loopBlink(); // 接回原本的隨機閃爍迴圈
+        loopBlink();
       } else {
-        // 若因按下 Pause 而中斷，將所有燈泡還原為預設樹葉綠色
         dots.forEach(dot => {
           dot.style.background = '#15803d';
           dot.style.boxShadow = 'none';
@@ -503,11 +599,7 @@
       }
     }
 
-    /**
-     * 啟動香檳金逐層瀑布流光燈光秀（支援重複點擊重新啟動）
-     */
     function triggerChampagneShow() {
-      // 先停止原本的隨機閃爍與任何進行中的燈光秀計時器
       if (timer) {
         clearTimeout(timer);
         timer = null;
@@ -518,7 +610,6 @@
       lightBtn.textContent = 'Pause';
       trunkBtn.classList.add('active-show');
 
-      // 若音樂原本因暫停點燈而暫停（且使用者未手動按靜音），順勢同步恢復音樂
       if (bgm.paused && !userMuted) {
         bgm.play().then(() => {
           updateMusicIcon(true);
@@ -526,58 +617,48 @@
         }).catch(() => {});
       }
 
-      // 先將全樹 66 顆燈泡重置為乾淨的預設樹葉綠色，準備迎接第一波流光
       dots.forEach(dot => {
         dot.style.background = '#15803d';
         dot.style.boxShadow = 'none';
       });
 
-      const STEP_MS = 150;   // 每層之間點亮的時間間隔（毫秒）
-      const HOLD_MS = 300;   // 單層維持香檳金亮度的持續時間（毫秒）
-      const WAVE_GAP = 160;  // 第一輪結束到第二輪開始之間的停頓時間（毫秒）
-      const TOTAL_LAYERS = rows.length; // 總共 11 層
+      const STEP_MS = 150;
+      const HOLD_MS = 300;
+      const WAVE_GAP = 160;
+      const TOTAL_LAYERS = rows.length;
 
-      // --- 階段一：執行兩次由第 1 層（index 0）到第 11 層（index 10）的逐層點亮 ---
       for (let pass = 0; pass < 2; pass++) {
         const passOffset = pass * (TOTAL_LAYERS * STEP_MS + WAVE_GAP);
-
         rows.forEach((rowDots, layerIdx) => {
           const onTime = passOffset + layerIdx * STEP_MS;
-
-          // 排程：點亮該層為香檳金色
           showTimers.push(setTimeout(() => {
             rowDots.forEach(dot => dot.classList.add('champagne-wave'));
           }, onTime));
-
-          // 排程：HOLD_MS 後熄滅該層，形成流光向下推進的視覺感
           showTimers.push(setTimeout(() => {
             rowDots.forEach(dot => dot.classList.remove('champagne-wave'));
           }, onTime + HOLD_MS));
         });
       }
 
-      // --- 階段二：兩輪波浪結束後，全樹 11 層（66 顆燈泡）連續燦爛閃耀「兩次」 ---
       const finaleStartTime = 2 * (TOTAL_LAYERS * STEP_MS + WAVE_GAP);
-      const SINGLE_FLASH_MS = 950; // 單次閃耀加上短暫間隔的時間（毫秒）
+      const SINGLE_FLASH_MS = 950;
 
       for (let flash = 0; flash < 2; flash++) {
         showTimers.push(setTimeout(() => {
           dots.forEach(dot => {
             dot.classList.remove('champagne-wave', 'champagne-finale');
-            void dot.offsetWidth; // 強制瀏覽器重新計算樣式，確保第二次動畫能從 0% 重新播放
+            void dot.offsetWidth;
             dot.classList.add('champagne-finale');
           });
         }, finaleStartTime + flash * SINGLE_FLASH_MS));
       }
 
-      // --- 階段三：兩次全樹閃耀都結束後，自動恢復原本的隨機閃爍 ---
       const totalShowDuration = finaleStartTime + 2 * SINGLE_FLASH_MS;
       showTimers.push(setTimeout(() => {
         endChampagneShow(true);
       }, totalShowDuration));
     }
 
-    // 綁定樹幹的滑鼠點擊與無障礙鍵盤（Enter / 空白鍵）觸發事件
     trunkBtn.addEventListener('click', triggerChampagneShow);
     trunkBtn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -588,24 +669,19 @@
     // =========================================================================
 
     // =========================================================================
-    // 【彩蛋一 JS】全螢幕斜向飄雪、暴風雪音效（snowstorm.mp3）、星塵雨（含單顆流星與 shootingstar.mp3）與頂部星星彩蛋
-    //   - 天氣機率：一般飄雪時點擊星星 -> 20% 機率金色星塵雨（附一顆流星與 shootingstar.mp3）、80% 機率冬季暴風雪（循環播放 snowstorm.mp3）
-    //   - 流星軌道：動態根據樹頂由上往下數第 2 層（rows[1]）的畫面座標推算右側出發點，確保精準劃過星星下方
+    // 【彩蛋一 JS】全螢幕斜向飄雪、暴風雪音效、星塵雨與放大版單顆流星
     // =========================================================================
     const snowContainer = document.getElementById('snowContainer');
     const starBtn = document.getElementById('starBtn');
     const shootingStar = document.getElementById('shootingStar');
     const snowstormAudio = document.getElementById('snowstormAudio');
     const shootingStarAudio = document.getElementById('shootingStarAudio');
-    const stardustColors = ['#fef08a', '#fde047', '#facc15', '#fffbeb', '#fed7aa']; // 星塵暖金色系調色盤
-    const MAX_FLAKES = 160; // 最大粒子總數（對應暴風雪模式的密集雪量）
+    const stardustColors = ['#fef08a', '#fde047', '#facc15', '#fffbeb', '#fed7aa'];
+    const MAX_FLAKES = 160;
     const flakes = [];
-    let snowMode = 'normal'; // 目前天氣模式：'normal'（一般飄雪）| 'blizzard'（暴風雪）| 'stardust'（金色星塵）
-    let meteorTimer = null;  // 單顆流星延遲觸發計時器
+    let snowMode = 'normal';
+    let meteorTimer = null;
 
-    /**
-     * 取消並隱藏尚未播放或播放中的單顆流星與其音效
-     */
     function resetShootingStar() {
       if (meteorTimer) {
         clearTimeout(meteorTimer);
@@ -616,16 +692,10 @@
       shootingStarAudio.currentTime = 0;
     }
 
-    /**
-     * 觸發唯一一顆流星從右上往左下劃過夜空（精準經過星星下方約樹頂第 2 層位置），並播放較小聲的 shootingstar.mp3
-     */
-function triggerSingleShootingStar() {
+    function triggerSingleShootingStar() {
       resetShootingStar();
-      // 進入星塵雨 0.5 秒後劃過這一顆流星
       meteorTimer = setTimeout(() => {
         if (snowMode !== 'stardust') return;
-
-        // 直接取得樹頂由上往下數第 2 層（rows[1]）的垂直中心高度
         const secondRow = rows[1] && rows[1][0] ? rows[1][0].parentElement : null;
         if (secondRow) {
           const rect = secondRow.getBoundingClientRect();
@@ -634,11 +704,9 @@ function triggerSingleShootingStar() {
         } else {
           shootingStar.style.top = '22vh';
         }
-
-        void shootingStar.offsetWidth; // 強制瀏覽器重繪
+        void shootingStar.offsetWidth;
         shootingStar.classList.add('fly');
 
-        // 若未按靜音且未暫停，以較柔和音量（0.35）播放流星劃過音效
         if (!userMuted && (timer !== null || isChampagneShow)) {
           shootingStarAudio.volume = 0.35;
           shootingStarAudio.currentTime = 0;
@@ -648,10 +716,6 @@ function triggerSingleShootingStar() {
       }, 500);
     }
 
-    /**
-     * 控制暴風雪音效（snowstorm.mp3）播放與停止
-     * @param {boolean} active - true 代表循環播放暴風雪音效；false 代表暫停並歸零
-     */
     function setSnowstormSound(active) {
       if (active && !userMuted) {
         snowstormAudio.volume = 0.6;
@@ -664,7 +728,6 @@ function triggerSingleShootingStar() {
       }
     }
 
-    // 預先生成 160 顆粒子節點放入容器
     for (let i = 0; i < MAX_FLAKES; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
@@ -672,33 +735,23 @@ function triggerSingleShootingStar() {
       flakes.push(flake);
     }
 
-    /**
-     * 套用指定的天氣粒子參數與對應特效（暴風雪音效 / 星塵單顆流星與音效）
-     * @param {'normal'|'blizzard'|'stardust'} mode - 目標天氣模式
-     */
     function applySnowMode(mode) {
       snowMode = mode;
-
-      // 1. 只有「暴風雪模式」且「目前未按 Pause 暫停」時才播放 snowstorm.mp3
       setSnowstormSound(mode === 'blizzard' && (timer !== null || isChampagneShow));
 
-      // 2. 只有進入「金色星塵雨」模式時才劃過唯一一顆流星並播放 shootingstar.mp3，其餘模式確保隱藏
       if (mode === 'stardust') {
         triggerSingleShootingStar();
       } else {
         resetShootingStar();
       }
 
-      // 3. 同步更新頂部星星的光暈類別
       starBtn.classList.remove('mode-blizzard', 'mode-stardust');
       if (mode === 'blizzard') starBtn.classList.add('mode-blizzard');
       if (mode === 'stardust') starBtn.classList.add('mode-stardust');
 
-      // 4. 依模式決定啟用的粒子數量（暴風雪 160 顆、星塵 100 顆、一般飄雪 60 顆）
       const activeCount = mode === 'blizzard' ? 160 : (mode === 'stardust' ? 100 : 60);
 
       flakes.forEach((flake, idx) => {
-        // 超出目前模式數量的粒子先隱藏，避免多餘渲染
         if (idx >= activeCount) {
           flake.style.display = 'none';
           return;
@@ -706,71 +759,62 @@ function triggerSingleShootingStar() {
         flake.style.display = 'block';
 
         if (mode === 'blizzard') {
-          // --- 模式 A：冬季暴風雪（雪量密集、風勢強勁大斜角、墜落速度快） ---
           flake.className = 'snowflake';
-          const size = (Math.random() * 4.5 + 2.5).toFixed(1); // 2.5px ~ 7.0px 較大雪片
+          const size = (Math.random() * 4.5 + 2.5).toFixed(1);
           flake.style.width = `${size}px`;
           flake.style.height = `${size}px`;
           flake.style.background = '#ffffff';
           flake.style.boxShadow = 'none';
-          flake.style.left = `${(Math.random() * 140 - 35).toFixed(1)}vw`; // 起始點往左延伸至 -35vw 填補強風斜吹空隙
-          const drift = Math.floor(Math.random() * 201) + 220; // 220px ~ 420px 強風水平偏移量
+          flake.style.left = `${(Math.random() * 140 - 35).toFixed(1)}vw`;
+          const drift = Math.floor(Math.random() * 201) + 220;
           flake.style.setProperty('--drift', `${drift}px`);
           flake.style.opacity = (Math.random() * 0.45 + 0.5).toFixed(2);
-          const duration = (Math.random() * 2.6 + 2.2).toFixed(1); // 2.2s ~ 4.8s 高速飄落
+          const duration = (Math.random() * 2.6 + 2.2).toFixed(1);
           flake.style.animationDuration = `${duration}s`;
           flake.style.animationDelay = `-${(Math.random() * duration).toFixed(1)}s`;
         } else if (mode === 'stardust') {
-          // --- 模式 B：金色星塵雨（暖金發光粒子 + 雙重動畫：斜向飄落與微光閃爍） ---
           flake.className = 'snowflake stardust';
-          const size = (Math.random() * 3.5 + 2.5).toFixed(1); // 2.5px ~ 6.0px 星塵顆粒
+          const size = (Math.random() * 3.5 + 2.5).toFixed(1);
           const gold = stardustColors[Math.floor(Math.random() * stardustColors.length)];
           flake.style.width = `${size}px`;
           flake.style.height = `${size}px`;
           flake.style.background = gold;
-          flake.style.boxShadow = `0 0 8px ${gold}`; // 賦予金色外發光
+          flake.style.boxShadow = `0 0 8px ${gold}`;
           flake.style.left = `${(Math.random() * 112 - 12).toFixed(1)}vw`;
-          const drift = Math.floor(Math.random() * 101) + 70; // 70px ~ 170px 輕柔斜飄
+          const drift = Math.floor(Math.random() * 101) + 70;
           flake.style.setProperty('--drift', `${drift}px`);
           flake.style.opacity = '0.9';
-          const fallDur = (Math.random() * 5 + 5.5).toFixed(1);    // 5.5s ~ 10.5s 緩慢飄落
-          const twinkleDur = (Math.random() * 1.4 + 1.2).toFixed(1); // 1.2s ~ 2.6s 閃爍週期
+          const fallDur = (Math.random() * 5 + 5.5).toFixed(1);
+          const twinkleDur = (Math.random() * 1.4 + 1.2).toFixed(1);
           flake.style.animationDuration = `${fallDur}s, ${twinkleDur}s`;
           flake.style.animationDelay = `-${(Math.random() * fallDur).toFixed(1)}s, -${(Math.random() * twinkleDur).toFixed(1)}s`;
         } else {
-          // --- 模式 C：預設一般輕柔飄雪 ---
           flake.className = 'snowflake';
-          const size = (Math.random() * 4 + 2).toFixed(1); // 2px ~ 6px
+          const size = (Math.random() * 4 + 2).toFixed(1);
           flake.style.width = `${size}px`;
           flake.style.height = `${size}px`;
           flake.style.background = '#ffffff';
           flake.style.boxShadow = 'none';
           flake.style.left = `${(Math.random() * 110 - 10).toFixed(1)}vw`;
-          const drift = Math.floor(Math.random() * 91) + 60; // 60px ~ 150px
+          const drift = Math.floor(Math.random() * 91) + 60;
           flake.style.setProperty('--drift', `${drift}px`);
           flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-          const duration = (Math.random() * 6 + 6).toFixed(1); // 6s ~ 12s
+          const duration = (Math.random() * 6 + 6).toFixed(1);
           flake.style.animationDuration = `${duration}s`;
           flake.style.animationDelay = `-${(Math.random() * duration).toFixed(1)}s`;
         }
       });
     }
 
-    /**
-     * 點擊星星時切換天氣模式（一般飄雪 -> 20% 星塵＋一顆流星與音效 / 80% 暴風雪＋snowstorm.mp3 -> 恢復一般飄雪）
-     */
     function toggleSnowEasterEgg() {
       if (snowMode === 'normal') {
-        // Math.random() 產生 [0, 1) 亂數，小於 0.2 即為 20% 星塵機率，其餘 80% 為暴風雪
         const nextMode = Math.random() < 0.2 ? 'stardust' : 'blizzard';
         applySnowMode(nextMode);
       } else {
-        // 若已處於暴風雪或星塵模式，再次點擊星星則恢復平靜飄雪
         applySnowMode('normal');
       }
     }
 
-    // 網頁載入時預設啟動一般飄雪，並綁定星星點擊與鍵盤觸發事件
     applySnowMode('normal');
     starBtn.addEventListener('click', toggleSnowEasterEgg);
     starBtn.addEventListener('keydown', (e) => {
@@ -781,7 +825,157 @@ function triggerSingleShootingStar() {
     });
     // =========================================================================
 
-    // 底部 Pause / Resume 按鈕事件（同步控制燈光、背景音樂、流星音效與暴風雪音效）
+    // =========================================================================
+    // 【新增 / 修改：彩蛋三 JS】連點 Merry Christmas 三下
+    //   1. 每次點擊有微微變色回饋（pulse-color）
+    //   2. 播放 3 秒 xmasbell.mp3（淡入 0.6s ＋ 淡出 0.8s）
+    //   3. 單道垂直金色光線從「第 8 層最右邊樹葉」垂落至「樹幹底部」消失
+    //   4. 彈出深藍略淺（#1e293b）、淡金色字體（#f3e2b3）的祝福視窗（僅顯示祝福詞與按鈕）
+    // =========================================================================
+    const bgTextEl = document.getElementById('bgText');
+    const xmasBellAudio = document.getElementById('xmasBellAudio');
+    const rainbowModal = document.getElementById('rainbowModal');
+    const rainbowText = document.getElementById('rainbowText');
+    const rainbowCloseBtn = document.getElementById('rainbowCloseBtn');
+
+    // 保留完整七脈輪 chakra 欄位，但視窗不顯示標籤
+    const rainbowCards = [
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "我扎根於當下，擁有足夠的安全感與支持去迎接每一天。" },
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "我的每一步都踏實而穩定，宇宙正為我準備好一切所需。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "我允許自己自由感受並釋放情緒，內心充滿溫柔的流動。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "我的生活充滿靈感與樂趣，我值得享受每一份純粹的快樂。" },
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "我相信自己的直覺與判斷，我擁有足夠的力量完成目標。" },
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "我如實接納自己的優點與不完美，並為獨特的自己感到驕傲。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "我以溫柔的心擁抱自己，並敞開雙手迎接生命中的愛與善意。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "我選擇放下過去的介懷，原諒自己與他人，讓心靈重獲自由。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "我能清晰且溫和地表達真實想法，我的聲音值得被聽見。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "當我用心傾聽自己與他人時，真誠的連結便會自然發生。" },
+      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "我保持清澈的覺察，能看見挑戰背後隱藏的成長與禮物。" },
+      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "我信任內在的智慧，它總會在最恰當的時刻為我指引方向。" },
+      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "我與生命的和諧節奏同在，所有的安排都正走向最好的結果。" },
+      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "我放下過度的控制與擔憂，內心常保澄明、平靜與感恩。" }
+    ];
+
+    let merryClickCount = 0;
+    let merryClickTimer = null;
+    let isEasterEggRunning = false;
+
+    /**
+     * 播放 3 秒 xmasbell.mp3，搭配平滑淡入（0.6s）與淡出（0.8s）
+     */
+    function playXmasBellWithFade() {
+      if (!xmasBellAudio || userMuted) return;
+
+      const targetVol = 0.85;
+      const totalMs = 3000;
+      const fadeInMs = 600;
+      const fadeOutStartMs = 2200;
+      const stepMs = 50;
+
+      xmasBellAudio.currentTime = 0;
+      xmasBellAudio.volume = 0;
+      xmasBellAudio.play().catch(() => {});
+
+      const startTime = performance.now();
+      const fadeTimer = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+
+        if (elapsed < fadeInMs) {
+          xmasBellAudio.volume = Math.min(targetVol, (elapsed / fadeInMs) * targetVol);
+        } else if (elapsed >= fadeOutStartMs && elapsed < totalMs) {
+          const ratio = 1 - (elapsed - fadeOutStartMs) / (totalMs - fadeOutStartMs);
+          xmasBellAudio.volume = Math.max(0, ratio * targetVol);
+        } else if (elapsed >= totalMs) {
+          clearInterval(fadeTimer);
+          xmasBellAudio.pause();
+          xmasBellAudio.currentTime = 0;
+          xmasBellAudio.volume = 0;
+        }
+      }, stepMs);
+    }
+
+    /**
+     * 在第 8 層最右邊樹葉上方生成一道金色光線，精準垂落至樹幹底部消失
+     */
+    function dropGiftFromRow8Right() {
+      const row8RightDot = rows[7][rows[7].length - 1];
+      const dotRect = row8RightDot.getBoundingClientRect();
+      const startX = dotRect.left + dotRect.width / 2 - 1.25;
+      const startY = dotRect.top;
+
+      let dropDistance = 160;
+      if (trunkBtn) {
+        const trunkRect = trunkBtn.getBoundingClientRect();
+        dropDistance = Math.max(60, trunkRect.bottom - startY - 70);
+      }
+
+      const gift = document.createElement('div');
+      gift.className = 'dropped-gift';
+      gift.style.left = `${startX}px`;
+      gift.style.top = `${startY}px`;
+      gift.style.setProperty('--drop-dist', `${dropDistance}px`);
+      document.body.appendChild(gift);
+
+      setTimeout(() => gift.remove(), 1900);
+    }
+
+    /**
+     * 隨機抽取一張彩虹卡，僅顯示祝福詞
+     */
+    function showRandomRainbowCard() {
+      const card = rainbowCards[Math.floor(Math.random() * rainbowCards.length)];
+      rainbowText.textContent = `「${card.text}」`;
+      rainbowModal.classList.add('show');
+    }
+
+    /**
+     * 啟動彩蛋三
+     */
+    function triggerBellEasterEgg() {
+      if (isEasterEggRunning) return;
+      isEasterEggRunning = true;
+
+      playXmasBellWithFade();
+      dropGiftFromRow8Right();
+
+      setTimeout(() => {
+        showRandomRainbowCard();
+        isEasterEggRunning = false;
+      }, 2800);
+    }
+
+    // 偵測連點 Merry Christmas 三下（每次點擊皆觸發微微變色回饋）
+    bgTextEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      bgTextEl.classList.remove('pulse-color');
+      void bgTextEl.offsetWidth;
+      bgTextEl.classList.add('pulse-color');
+
+      merryClickCount++;
+      clearTimeout(merryClickTimer);
+
+      if (merryClickCount >= 3) {
+        merryClickCount = 0;
+        triggerBellEasterEgg();
+      } else {
+        merryClickTimer = setTimeout(() => {
+          merryClickCount = 0;
+        }, 1200);
+      }
+    });
+
+    rainbowCloseBtn.addEventListener('click', () => {
+      rainbowModal.classList.remove('show');
+    });
+    rainbowModal.addEventListener('click', (e) => {
+      if (e.target === rainbowModal) {
+        rainbowModal.classList.remove('show');
+      }
+    });
+    // =========================================================================
+
+    // 底部 Pause / Resume 按鈕事件（同步控制燈光與所有音效）
     lightBtn.addEventListener('click', () => {
       if (timer || isChampagneShow) {
         if (timer) {
@@ -792,15 +986,14 @@ function triggerSingleShootingStar() {
           endChampagneShow(false);
         }
         lightBtn.textContent = 'Resume';
-        // 暫停點燈時同步暫停背景音樂、流星音效與暴風雪音效（不更動原本音量）
         bgm.pause();
         shootingStarAudio.pause();
+        xmasBellAudio.pause(); // 【新增：彩蛋三】暫停時一併停止鈴聲
         setSnowstormSound(false);
         updateMusicIcon(false);
       } else {
         loopBlink();
         lightBtn.textContent = 'Pause';
-        // 恢復點燈時，若使用者未手動靜音則同步恢復音樂與暴風雪音效
         if (!userMuted) {
           if (snowMode === 'blizzard') setSnowstormSound(true);
           bgm.play().then(() => {
@@ -838,7 +1031,7 @@ function triggerSingleShootingStar() {
 
     window.addEventListener('DOMContentLoaded', startMusic);
 
-    // 6. 右上角喇叭手動靜音／播放切換（同步控制背景音樂、流星音效與暴風雪音效）
+    // 6. 右上角喇叭手動靜音／播放切換（同步控制所有音效）
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       musicHint.style.opacity = '0';
@@ -857,6 +1050,7 @@ function triggerSingleShootingStar() {
         userMuted = true;
         bgm.pause();
         shootingStarAudio.pause();
+        xmasBellAudio.pause(); // 【新增：彩蛋三】靜音時一併停止鈴聲
         setSnowstormSound(false);
         updateMusicIcon(false);
       }
