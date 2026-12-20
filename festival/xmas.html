@@ -365,7 +365,7 @@
       }
     }
 
-    /* ================= 【新增 / 修改：彩蛋三 CSS】垂直金色光線與深藍祝福視窗 ================= */
+    /* ================= 【彩蛋三 CSS】垂直金色光線與深藍祝福視窗 ================= */
     /* 1. 垂直金色光線：從第 8 層最右邊樹葉垂落至樹幹底部消失 */
     .dropped-gift {
       position: fixed;
@@ -459,7 +459,7 @@
     }
 
     .rainbow-close-btn:hover {
-      background: #f3e2b3;
+      background: #475569;
       transform: translateY(-1px);
     }
     /* ===================================================================== */
@@ -943,7 +943,7 @@
      */
     function showRandomRainbowCard() {
       const card = rainbowCards[Math.floor(Math.random() * rainbowCards.length)];
-      rainbowText.textContent = `「${card.text}」`;
+      rainbowText.textContent = `${card.text}`;
       rainbowModal.classList.add('show');
 
       // 如果這張卡有 url，就在文字下方自動加上「點我前往」；沒有就不顯示
