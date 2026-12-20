@@ -895,7 +895,7 @@
     function playXmasBellWithFade() {
       if (!xmasBellAudio || userMuted) return;
 
-      const targetVol = 0.55;
+      const targetVol = 0.35;
       const totalMs = 3999;
       const fadeInMs = 600;
       const fadeOutStartMs = 2700;
@@ -1093,7 +1093,15 @@
     // =========================================================================
     // 偵測手機切回桌面、切換分頁、鎖定螢幕或關閉網頁時，自動停止所有音樂
     // =========================================================================
+    // 記錄離開分頁前，背景音樂是否正在播放（避免本來按暫停的人，切回來突然被自動播放嚇到）
+    let wasPlayingBeforeLeave = false;
+
     function stopAllAudioOnLeave() {
+      // 只在尚未記錄暫停狀態時更新（避免 visibilitychange 與 pagehide 連續觸發時覆蓋掉 true）
+      if (typeof bgm !== 'undefined' && !bgm.paused) {
+        wasPlayingBeforeLeave = true;
+      }
+
       if (typeof bgm !== 'undefined') bgm.pause();
       if (typeof snowstormAudio !== 'undefined') snowstormAudio.pause();
       if (typeof shootingStarAudio !== 'undefined') shootingStarAudio.pause();
@@ -1101,15 +1109,29 @@
       if (typeof updateMusicIcon === 'function') updateMusicIcon(false);
     }
 
-    // 1. 偵測分頁切換、按 Home 鍵切回桌面、或手機鎖定螢幕（相容性最高）
+    function resumeAudioOnReturn() {
+      // 如果離開前有在播，且使用者沒有手動靜音，就恢復播放背景音樂
+      if (wasPlayingBeforeLeave && (typeof userMuted === 'undefined' || !userMuted)) {
+        wasPlayingBeforeLeave = false;
+        if (typeof bgm !== 'undefined') {
+          bgm.play().then(() => {
+            if (typeof updateMusicIcon === 'function') updateMusicIcon(true);
+          }).catch(() => {
+            // 部分瀏覽器（如 iOS Safari）若限制自動恢復播放，就維持暫停圖示
+            if (typeof updateMusicIcon === 'function') updateMusicIcon(false);
+          });
+        }
+      }
+    }
+
+    // 1. 偵測分頁切換、按 Home 鍵切回桌面、或手機鎖定螢幕
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopAllAudioOnLeave();
+      } else {
+        resumeAudioOnReturn();
       }
     });
-    
-    // 2. 偵測關閉分頁、跳轉其他網址（相容 iOS Safari）
-    window.addEventListener('pagehide', stopAllAudioOnLeave);
     
   </script>
 </body>
