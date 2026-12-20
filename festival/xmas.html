@@ -452,8 +452,8 @@
       padding: 10px 26px;
       font-size: 14px;
       font-weight: 600;
-      color: #1e293b;
-      background: #e6cf95;
+      color: #f8fafc;
+      background: #334155;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
     }
@@ -866,10 +866,10 @@
     function playXmasBellWithFade() {
       if (!xmasBellAudio || userMuted) return;
 
-      const targetVol = 0.85;
+      const targetVol = 0.55;
       const totalMs = 3000;
       const fadeInMs = 600;
-      const fadeOutStartMs = 2200;
+      const fadeOutStartMs = 2500;
       const stepMs = 50;
 
       xmasBellAudio.currentTime = 0;
