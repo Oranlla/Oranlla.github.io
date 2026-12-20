@@ -859,20 +859,20 @@
     */
 
         const rainbowCards = [
-      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "快去跟班導說我愛你。" },
-      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "憑截圖兌換清祥老師愛的責罵兩次。" },
-      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "我發誓我今天不會惹班導生氣。" },
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "任務：向班導說我愛你。" },
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "憑截圖可兌換清祥老師愛的責罵五分鐘。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：我發誓我今天不會惹班導生氣。" },
       { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "聖誕老人為什麼不用麋鹿了？ 因為有GPS啊！" },
-      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "憑截圖可兌換數學考卷兩張。" },
-      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "我如實接納自己的優點與不完美，並為獨特的自己感到驕傲。" },
-      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "我以溫柔的心擁抱自己，並敞開雙手迎接生命中的愛與善意。" },
-      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "我選擇放下過去的介懷，原諒自己與他人，讓心靈重獲自由。" },
-      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "我能清晰且溫和地表達真實想法，我的聲音值得被聽見。" },
-      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "當我用心傾聽自己與他人時，真誠的連結便會自然發生。" },
-      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "我保持清澈的覺察，能看見挑戰背後隱藏的成長與禮物。" },
-      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "我信任內在的智慧，它總會在最恰當的時刻為我指引方向。" },
-      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "我與生命的和諧節奏同在，所有的安排都正走向最好的結果。" },
-      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "我放下過度的控制與擔憂，內心常保澄明、平靜與感恩。" }
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "憑截圖可兌換數學考卷一張。" },
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "任務：向班導說聖誕快樂。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "任務：向下節課的老師說聖誕快樂。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "為什麼拍照要在頭上比耶？因為平方會變正。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "任務：向下節課的老師說聖誕快樂。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "世上10種人，1種懂2進位，1種不懂。" },
+      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "任務：用手比出五種不同的愛心🫶" },
+      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=aAkMkVFwAoo" },
+      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=gpYdoNHl4_I" }
     ];
 
     let merryClickCount = 0;
@@ -945,6 +945,11 @@
       const card = rainbowCards[Math.floor(Math.random() * rainbowCards.length)];
       rainbowText.textContent = `「${card.text}」`;
       rainbowModal.classList.add('show');
+
+      // 如果這張卡有 url，就在文字下方自動加上「點我前往」；沒有就不顯示
+      if (card.url) {
+        rainbowText.innerHTML += `<br><a href="${card.url}" target="_blank" rel="noopener" style="color:#fde047; text-decoration:underline; font-size:15px;">Listen! →</a>`;
+      }
     }
 
     /**
@@ -1074,6 +1079,30 @@
         updateMusicIcon(false);
       }
     });
+
+    // =========================================================================
+    // 偵測手機切回桌面、切換分頁、鎖定螢幕或關閉網頁時，自動停止所有音樂
+    // =========================================================================
+    function stopAllAudioOnLeave() {
+      if (typeof bgm !== 'undefined') bgm.pause();
+      if (typeof snowstormAudio !== 'undefined') snowstormAudio.pause();
+      if (typeof shootingStarAudio !== 'undefined') shootingStarAudio.pause();
+      if (typeof xmasBellAudio !== 'undefined') xmasBellAudio.pause();
+      if (typeof updateMusicIcon === 'function') updateMusicIcon(false);
+    }
+
+    // 判斷是否為手機或平板裝置（電腦版切分頁時不會被中斷）
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAllAudioOnLeave();
+        }
+      });
+      window.addEventListener('pagehide', stopAllAudioOnLeave);
+    }
+    
   </script>
 </body>
 </html>
