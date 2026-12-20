@@ -444,6 +444,7 @@
       font-weight: 500;
       color: #f3e2b3;
       margin: 0 0 24px;
+      white-space: pre-line; /* 讓字串裡的 \n 自動轉成換行 */
     }
 
     .rainbow-close-btn {
@@ -859,17 +860,17 @@
     */
 
         const rainbowCards = [
-      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "任務：<br>向班導說我愛你。" },
-      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "憑截圖可兌換<br>清祥老師愛的責罵五分鐘。" },
-      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：<br>我發誓我今天不會惹班導生氣。" },
-      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "聖誕老人為什麼不用麋鹿了？<br>因為有GPS啊！" },
-      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "憑截圖可兌換<br>數學考卷一張。" },
-      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "任務：<br>向班導說聖誕快樂。" },
-      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "任務：<br>向下節課的老師說聖誕快樂。" },
-      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "為什麼拍照要在頭上比耶？<br>因為平方會變正。" },
-      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "任務：<br>向下節課的老師說聖誕快樂。" },
-      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "世上10種人，<br>1種懂2進位，<br>1種不懂。" },
-      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "任務：<br>用手比出五種不同的愛心🫶" },
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "任務：\n向班導說我愛你。" },
+      { chakra: "海底輪", color: "#ef4444", bg: "#fef2f2", text: "憑截圖可兌換\n清祥老師愛的責罵五分鐘。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：\n我發誓我今天不會惹班導生氣。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "聖誕老人為什麼不用麋鹿了？\n因為有GPS啊！" },
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "憑截圖可兌換\n數學考卷一張。" },
+      { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "任務：\n向班導說聖誕快樂。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "任務：\n向下節課的老師說聖誕快樂。" },
+      { chakra: "心輪",   color: "#22c55e", bg: "#f0fdf4", text: "為什麼拍照要在頭上比耶？\n因為平方會變正。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "任務：\n向下節課的老師說聖誕快樂。" },
+      { chakra: "喉輪",   color: "#3b82f6", bg: "#eff6ff", text: "世上10種人，\n1種懂2進位，<br>1種不懂。" },
+      { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "任務：\n用手比出五種不同的愛心🫶" },
       { chakra: "眉心輪", color: "#6366f1", bg: "#eef2ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=aAkMkVFwAoo" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！", url: "https://www.youtube.com/watch?v=gpYdoNHl4_I" }
