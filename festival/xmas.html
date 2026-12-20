@@ -1101,18 +1101,15 @@
       if (typeof updateMusicIcon === 'function') updateMusicIcon(false);
     }
 
-    // 判斷是否為手機或平板裝置（電腦版切分頁時不會被中斷）
-    /*
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          stopAllAudioOnLeave();
-        }
-      });
-      window.addEventListener('pagehide', stopAllAudioOnLeave);
-    }*/
+    // 1. 偵測分頁切換、按 Home 鍵切回桌面、或手機鎖定螢幕（相容性最高）
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAllAudioOnLeave();
+      }
+    });
+    
+    // 2. 偵測關閉分頁、跳轉其他網址（相容 iOS Safari）
+    window.addEventListener('pagehide', stopAllAudioOnLeave);
     
   </script>
 </body>
