@@ -460,12 +460,14 @@
     }
 
     .rainbow-close-btn:hover {
+      color: #f3e2b3;
       background: #475569;
       transform: translateY(-1px);
     }
     /* ===================================================================== */
   </style>
 </head>
+  <!-- 主體 -->
 <body>
 
   <!-- 【新增 / 修改：彩蛋三】補上 id="bgText"，作為連點三下隱藏觸發點 -->
@@ -887,9 +889,9 @@
       if (!xmasBellAudio || userMuted) return;
 
       const targetVol = 0.55;
-      const totalMs = 3000;
+      const totalMs = 3999;
       const fadeInMs = 600;
-      const fadeOutStartMs = 2500;
+      const fadeOutStartMs = 2700;
       const stepMs = 50;
 
       xmasBellAudio.currentTime = 0;
