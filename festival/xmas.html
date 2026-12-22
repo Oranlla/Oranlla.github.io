@@ -958,7 +958,6 @@
       const card = rainbowCards[Math.floor(Math.random() * rainbowCards.length)];
       rainbowText.textContent = `${card.text}\n完成任務後再抽取下一張卡`;
       rainbowModal.classList.add('show');
-    }
 
       // 如果這張卡有 url，就在文字下方自動加上「點我前往」；沒有就不顯示
       if (card.url) {
