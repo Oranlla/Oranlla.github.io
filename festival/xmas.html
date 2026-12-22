@@ -869,6 +869,7 @@
       { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：\n我發誓我今天不會惹班導生氣。" },
       { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：\n我發誓我今天不會惹班導生氣。" },
       { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：\n我發誓我今天不會惹班導生氣。" },
+      { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "誓言：\n我發誓我今天不會惹班導生氣。" },
       { chakra: "臍輪",   color: "#f97316", bg: "#fff7ed", text: "聖誕老人為什麼不用麋鹿了？\n因為有GPS啊！" },
       { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "憑截圖可兌換\n數學考卷一張。" },
       { chakra: "太陽神經叢", color: "#eab308", bg: "#fefce8", text: "任務：\n向班導說聖誕快樂。" },
@@ -882,8 +883,8 @@
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=E8gmARGvPlI" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=XqZsoesa55w" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=g-ByPeSVxyQ" },
-      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=1-xwxyHOyVw" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=kBwikDvbRbI" },
+      { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=aKl2MYlCno8" },
       { chakra: "頂輪",   color: "#a855f7", bg: "#faf5ff", text: "這是你的專屬聖誕音樂！\n↓↓↓", url: "https://www.youtube.com/watch?v=gpYdoNHl4_I" }
     ];
 
@@ -955,12 +956,13 @@
      */
     function showRandomRainbowCard() {
       const card = rainbowCards[Math.floor(Math.random() * rainbowCards.length)];
-      rainbowText.textContent = `${card.text}`;
+      rainbowText.textContent = `${card.text}\n完成任務後再抽取下一張卡`;
       rainbowModal.classList.add('show');
+    }
 
       // 如果這張卡有 url，就在文字下方自動加上「點我前往」；沒有就不顯示
       if (card.url) {
-        rainbowText.innerHTML += `<br><a href="${card.url}" target="_blank" rel="noopener" style="color:inherit; font-family:'Playfair Display', serif; font-size:inherit; font-weight:inherit; text-decoration:underline; font-style: italic;">Listen!</a>`;
+        rainbowText.innerHTML += `<br><a href="${card.url}" target="_blank" rel="noopener" style="color:inherit; font-size:inherit; font-weight:inherit; text-decoration:underline; font-style: italic;">點我聆聽!</a>`;
       }
     }
 
