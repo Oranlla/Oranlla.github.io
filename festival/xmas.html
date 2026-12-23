@@ -495,14 +495,14 @@
   </div>
 
   <!-- 背景音樂、暴風雪音效、流星音效與【新增：彩蛋三 xmasbell.mp3 音效】 -->
-  <audio id="bgm" src="bgm-000595.mp3" autoplay loop></audio>
+  <audio id="bgm" src="bgm-000635.mp3" autoplay loop></audio>
   <audio id="snowstormAudio" src="snowstorm.mp3" loop></audio>
   <audio id="shootingStarAudio" src="shootingstar.mp3"></audio>
   <!-- 【新增 / 修改：彩蛋三】3 秒聖誕鈴聲音檔 -->
   <audio id="xmasBellAudio" src="xmasbell.mp3" preload="auto"></audio>
 
   <div class="credit">
-    音楽：<span class="en-font">bgm-000635</span>、出典：<a class="en-font" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000595" target="_blank" rel="noopener">casper.tw/free-music/</a>
+    音楽：<span class="en-font">bgm-000635</span>、出典：<a class="en-font" href="https://www.casper.tw/free-music/ja/christmas/#bgm-000635" target="_blank" rel="noopener">casper.tw/free-music/</a>
   </div>
   <div id="musicHint" class="music-hint">♪ Click anywhere to play music</div>
 
@@ -1084,7 +1084,9 @@
         }
         bgm.play().then(() => {
           updateMusicIcon(true);
-        }).catch(() => {});
+        }).catch((err) => {
+          console.error('BGM 播放失敗：', err.name, err.message);
+        });
       } else {
         userMuted = true;
         bgm.pause();
